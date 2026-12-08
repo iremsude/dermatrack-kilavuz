@@ -11,7 +11,7 @@
 <br>
 
 <img src="hekim/img/07c-review-pending.jpg" width="190" alt="Takip İnceleme">&nbsp;
-<img src="hekim/img/01-dashboard-full.jpg" width="190" alt="Hekim Ana Sayfa">&nbsp;
+<img src="hekim/img/02-patients.jpg" width="190" alt="Hastalar">&nbsp;
 <img src="hasta/img/01a-home.jpg" width="190" alt="Hasta Ana Sayfa">&nbsp;
 <img src="hasta/img/12a-symptoms.jpg" width="190" alt="Belirtiler">
 
