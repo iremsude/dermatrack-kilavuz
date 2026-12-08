@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🩺 DermaTrack Kullanım Kılavuzları
+<img src="assets/icon.png" width="110" alt="DermaTrack">
+
+# DermaTrack Kullanım Kılavuzları
 
 **Kozmetik işlemler sonrası iyileşme takibi için resimli, adım adım kılavuzlar**
 
