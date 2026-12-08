@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DermaTrack Hekim Kılavuzu</title>
+<meta name="claude:search" content="Illustrated user manual for the physician panel of a dermatology follow-up mobile app, written in Turkish. Each screen is shown as a phone screenshot with numbered markers and a matching legend explaining every button, badge and field. Covers patient invitation, procedures, check-in review, evaluation, emergency cases, follow-up periods and profile settings. Includes step-by-step how-to recipes for inviting a patient, entering clinical screening data and recording a procedure. Also known as a quick-start guide, user handbook or kullanım kılavuzu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a calm clinical handbook for physicians, precise and friendly
+   IDEA   the printed quick-reference manual that ships in a medical device box: real screens with numbered callouts and a legend
+   PICTURE the care route as a row of real screen thumbnails, then every screen as a phone with numbered pins
+   COLOUR the app's own navy #204371 as the leading field, white panels, risk red / amber / green only where they mean risk
+   TYPE   Inter (the app's own face), 800 for titles, 400-600 for text
+   LAYOUT navy title band with the route strip; then per screen: legend column beside a row of phones; phones scroll sideways on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1524);--soft:light-dark(#eef3f9,#132036);--ink:light-dark(#14213a,#e7edf6);--mute:light-dark(#53627a,#a3b1c6);--navy:light-dark(#204371,#7fa6dc);--band:#1b3a63;--line:light-dark(#d8e1ec,#263752);--red:light-dark(#b43f43,#f08a8d);--amber:light-dark(#95630d,#e5b45a);--green:light-dark(#167458,#62c9a3);--card:light-dark(#ffffff,#111d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:16em}
+.hero p{max-width:62ch;margin:0;color:#d5e1f2;font-size:17px}
+.route{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 8px;margin-top:8px}
+.stop{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px}
+.stop .th{aspect-ratio:9/13;border-radius:16px;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stop .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stop b{font-size:14px;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.stop b i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--band);display:grid;place-items:center;font-size:13px;font-weight:800}
+.stop small{color:#b9cbe4;font-size:13px;line-height:1.35}
+.stop.alarm .th{border-color:#f3a2a4}
+.stop.alarm b i{background:#f3a2a4;color:#5a1014}
+.note{font-size:13px;color:#b9cbe4;margin-top:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+.lead{color:var(--mute);max-width:65ch;margin:0 0 6px}
+section.screen{border-top:1px solid var(--line)}
+section.screen:nth-of-type(even){background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:22px}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;align-items:flex-start}
+.phone{flex:0 0 min(280px,78vw);scroll-snap-align:start;margin:0}
+.frame{position:relative;border-radius:30px;padding:9px;background:#0f1a2c;box-shadow:0 10px 30px rgba(15,26,44,.22)}
+.frame img{border-radius:22px;width:100%;height:auto}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e4572e;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+.phone figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+ol.legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.legend li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+ol.legend .n{width:26px;height:26px;border-radius:50%;background:#e4572e;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+ol.legend strong{display:block;font-size:16px;line-height:1.35}
+ol.legend span{color:var(--mute);font-size:15px;line-height:1.5}
+.tip{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+section.screen:nth-of-type(odd) .tip{background:var(--soft);border-color:transparent}
+.tip b{color:var(--navy)}
+.warn{border-left:4px solid var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.b-red{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.b-amb{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.b-grn{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.b-nav{background:color-mix(in srgb,var(--navy) 14%,transparent);color:var(--navy)}
+.b-gry{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding-left:40px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:22px;align-items:start}
+.recipe{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.recipe header{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:6px}
+.recipe header img{width:64px;height:92px;object-fit:cover;object-position:top;border-radius:10px;border:3px solid #0f1a2c}
+.recipe h3{margin:0}
+.recipe .where{font-size:14px;color:var(--mute);margin:4px 0 0}
+.recipe .steps li{font-size:15px}
+.recipe .tip{margin-top:14px;font-size:14px;background:var(--soft);border-color:transparent}
+footer{background:var(--band);color:#d5e1f2;font-size:14px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .phones{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none}}
+@media(prefers-reduced-motion:no-preference){.stop .th{transition:transform .2s}.stop:hover .th{transform:translateY(-4px)}}
+@page{size:A4;margin:12mm 11mm}
+@media print{
+:root{color-scheme:light}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+body{font-size:12.5px}
+nav.toc{display:none}
+.band{padding:18px 6px}
+.hero{padding:28px 18px;border-radius:14px}
+.hero h1{font-size:30px}
+.hero p{font-size:13px}
+.route{flex-wrap:wrap;overflow:visible;gap:10px;padding-top:16px}
+.stop{flex:0 0 84px}
+.stop b{font-size:11px}.stop small{font-size:10px}
+section.screen{break-before:page;background:#fff!important;border:0}
+#akis{break-before:page}
+h2{font-size:24px}
+.lead{font-size:13px}
+.split{grid-template-columns:1fr;gap:14px}
+.split .phones{order:-1}
+.phones{flex-wrap:wrap;overflow:visible;gap:12px;justify-content:flex-start}
+.phone{flex:0 0 168px;break-inside:avoid}
+.frame{padding:5px;border-radius:20px;box-shadow:none}
+.frame img{border-radius:15px}
+.pin{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;border-width:1.5px}
+ol.legend{grid-template-columns:1fr 1fr;gap:8px 18px}
+ol.legend li{break-inside:avoid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+ol.legend .n{width:19px;height:19px;font-size:10px}
+ol.legend strong{font-size:12.5px}ol.legend span{font-size:11.5px;line-height:1.4}
+.tip{font-size:12px;break-inside:avoid;background:#eef3f9!important}
+.recipes{grid-template-columns:1fr 1fr;gap:12px}
+.recipe{break-inside:avoid;padding:14px}
+.recipe .steps li{font-size:12px}
+.steps li{break-inside:avoid}
+table{font-size:12px}tr{break-inside:avoid}
+.stack thead{display:table-header-group}
+.stack tr{display:table-row}.stack td{display:table-cell;border-bottom:1px solid var(--line);padding:6px 8px}.stack td::before{content:none}
+.grid2{grid-template-columns:1fr 1fr}
+footer{border-radius:14px}
+a{text-decoration:none;color:inherit}
+.pin,.stop .th,.frame,ol.legend .n{box-shadow:none!important}
+.phone{flex:0 0 156px}
+}
+.home{display:inline-block;color:#d5e1f2;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px}.home:hover{color:#fff}@media print{.home{display:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <a class="home" href="../">← Tüm kılavuzlar</a>
+  <h1>DermaTrack hekim paneli kullanım kılavuzu</h1>
+  <p>Hastalarınızı davet etmekten kontrolleri değerlendirmeye kadar paneldeki her ekranı, butonu ve rozeti numaralarla anlatır. Aşağıdaki şerit tipik bir takip sürecini sırasıyla gösterir; bir adıma dokunarak o ekranın anlatımına gidin. Hasta ekleme, klinik bilgi girme ve işlem kaydetme için adım adım tarifler “Nasıl yapılır” bölümünde.</p>
+  <div class="route" id="route"></div>
+  <p class="note">Ekran görüntüleri test verileriyle hazırlanmış bir hekim hesabından alınmıştır.</p>
+ </div>
+</header>
+<nav class="toc" aria-label="Bölümler"><div class="scroll" id="toc"></div></nav>
+<main id="screens"></main>
+
+<section class="screen band" id="renkler">
+ <div class="wrap">
+  <h2>Renkler ve rozetler ne anlama gelir?</h2>
+  <p class="lead">Panelde renk her zaman aynı anlamı taşır: kırmızı yüksek risk, sarı-kahve orta risk, yeşil düşük risk veya devam eden takip.</p>
+  <div class="grid2">
+   <div class="scroll"><table class="stack"><thead><tr><th>Rozet</th><th>Anlamı</th></tr></thead><tbody>
+    <tr><td data-l="Rozet"><span class="badge b-red">Yüksek Risk</span></td><td data-l="Anlamı">Acil veya 112 yönlendirmesi çıkan kayıt. Önce bunlara bakın.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-amb">Orta Risk</span></td><td data-l="Anlamı">Aynı gün, dermatoloji veya hekim değerlendirmesi önerilen kayıt.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-grn">Düşük Risk</span></td><td data-l="Anlamı">Planlı kontrol veya evde takip yeterli görünen kayıt.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-gry">İnceleme Bekleniyor</span></td><td data-l="Anlamı">Henüz değerlendirmediğiniz kontrol kaydı.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-nav">Değerlendirildi</span></td><td data-l="Anlamı">Değerlendirmesi gönderilmiş, hastaya not iletilmiş kayıt.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-nav">Kayıtlı Hasta</span></td><td data-l="Anlamı">Davet kodunuzla kayıt olmuş gerçek hesap. Etiketsiz olanlar demo vakalardır.</td></tr>
+   </tbody></table></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Takip durumu</th><th>Anlamı</th></tr></thead><tbody>
+    <tr><td data-l="Takip durumu"><span class="badge b-grn">Takip Devam Ediyor</span></td><td data-l="Anlamı">Hasta bitiş tarihine kadar fotoğraf ve belirti gönderebilir.</td></tr>
+    <tr><td data-l="Takip durumu"><span class="badge b-nav">Takip Tamamlandı</span></td><td data-l="Anlamı">Süre doldu veya siz bitirdiniz. İşlem “Geçmiş İşlemler”e taşınır.</td></tr>
+    <tr><td data-l="Takip durumu"><span class="badge b-gry">Takip İptal</span></td><td data-l="Anlamı">Takip iptal edildi.</td></tr>
+    <tr><td data-l="Takip durumu"><span class="badge b-red">Görülmedi</span></td><td data-l="Anlamı">Acil vakayı henüz kimse “Gördüm” ile onaylamadı.</td></tr>
+    <tr><td data-l="Takip durumu"><span class="badge b-grn">Görüldü</span></td><td data-l="Anlamı">Acil vaka bir hekim tarafından görüldü olarak işaretlendi.</td></tr>
+    <tr><td data-l="Takip durumu"><span class="badge b-gry">Henüz kontrol yok</span></td><td data-l="Anlamı">Hasta bağlandı ama henüz kontrol göndermedi.</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen band" id="risk">
+ <div class="wrap">
+  <h2>Risk seviyesi nasıl belirlenir?</h2>
+  <p class="lead">Hastanın doldurduğu belirti formu kural tabanlı olarak değerlendirilir ve sunucuda yeniden hesaplanır (“Sunucuda doğrulandı”). Eşleşen kurallar arasında en acil yönlendirme kaydın riskini belirler. Bu bir ön değerlendirmedir, tanı yerine geçmez.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Önerilen yönlendirme</th><th>Risk</th><th>Sizden beklenen</th></tr></thead><tbody>
+   <tr><td data-l="Yönlendirme">112 / acil müdahale, Acil değerlendirme</td><td data-l="Risk"><span class="badge b-red">Yüksek Risk</span></td><td data-l="Beklenen">Acil vaka açılır, bildirim gelir. Hastayı arayın, “Gördüm” ile onaylayın.</td></tr>
+   <tr><td data-l="Yönlendirme">Aynı gün yüz yüze, Dermatoloji, Hekim değerlendirmesi</td><td data-l="Risk"><span class="badge b-amb">Orta Risk</span></td><td data-l="Beklenen">Kaydı aynı gün inceleyin ve hastaya yönlendirme notu gönderin.</td></tr>
+   <tr><td data-l="Yönlendirme">Planlı hekim kontrolü, Evde takip</td><td data-l="Risk"><span class="badge b-grn">Düşük Risk</span></td><td data-l="Beklenen">Rutin değerlendirme yeterlidir.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="screen band" id="gorunurluk">
+ <div class="wrap">
+  <h2>Yazdığınız notları kim görür?</h2>
+  <p class="lead">Notu nereye yazdığınız, hastanın görüp görmeyeceğini belirler.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Alan</th><th>Nerede</th><th>Kim görür</th></tr></thead><tbody>
+   <tr><td data-l="Alan">Hastaya Not</td><td data-l="Nerede">Değerlendirme Oluştur</td><td data-l="Kim görür"><span class="badge b-amb">Hasta görür</span></td></tr>
+   <tr><td data-l="Alan">İşlem Notları, İşlem Sonrası Öneriler, Kullanılan İlaçlar</td><td data-l="Nerede">Aktif İşlem Ekle</td><td data-l="Kim görür"><span class="badge b-amb">Hasta görür</span></td></tr>
+   <tr><td data-l="Alan">Klinik Değerlendirme, Ek Notlar</td><td data-l="Nerede">Klinik Profil</td><td data-l="Kim görür"><span class="badge b-amb">Hasta görür</span></td></tr>
+   <tr><td data-l="Alan">Değerlendirme Notu</td><td data-l="Nerede">Değerlendirme Oluştur</td><td data-l="Kim görür"><span class="badge b-nav">Yalnızca hekimler</span></td></tr>
+   <tr><td data-l="Alan">Hekim İç Notları</td><td data-l="Nerede">İşlem Detayı</td><td data-l="Kim görür"><span class="badge b-nav">Yalnızca hekimler</span></td></tr>
+  </tbody></table></div>
+  <div class="tip">Hastanın adı, telefonu, doğum tarihi ve şifresi hastaya aittir; panelden değiştirilemez. Klinik profilde hatalı bir bilgi görürse hasta <b>düzeltme talebi</b> gönderebilir. Talep Hasta Detayı’nda görünür; “Düzeltildi” veya “Değişiklik Gerekmez” ile yanıtlarsınız.</div>
+ </div>
+</section>
+
+<section class="screen band" id="sss">
+ <div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <div class="grid2">
+   <div><h3>Listeyi nasıl yenilerim?</h3><p class="lead">Aşağı çekerek yenileme yoktur. Veriler uygulamaya döndüğünüzde kendiliğinden yenilenir, acil vakalar 30 saniyede bir kontrol edilir. Hastalar listesi yüklenemezse “Tekrar Dene”ye dokunun.</p></div>
+   <div><h3>Acil bildirimi neden gelmedi?</h3><p class="lead">İlk girişte bildirim izni verilmediyse panel acil durumları push ile iletemez. Acil Vaka ekranındaki “Bildirim gönderimi” kartı nedenini gösterir; örneğin “Hekimin bildirim alabilen cihazı yok”. Telefon ayarlarından DermaTrack bildirimlerini açın.</p></div>
+   <div><h3>Davet linkim yanlış kişiye gitti</h3><p class="lead">Hasta Davet Et ekranında “Davet Kodunu Yenile”ye dokunun. Eski link ve QR çalışmayı bırakır; mevcut hastalarınız etkilenmez.</p></div>
+   <div><h3>Bir hastanın birden fazla hekimi olabilir mi?</h3><p class="lead">Evet. Hasta başka bir hekimin kodunu da onaylayabilir. Acil vakayı herhangi bir yetkili hekim “Gördüm” ile onaylayabilir.</p></div>
+   <div><h3>Demo hastalar nedir?</h3><p class="lead">“Kayıtlı Hasta” etiketi olmayan kişiler panelin tanıtımı için eklenmiş örnek vakalardır. Ana Sayfa’daki “Bugünkü kontroller” listesi de şimdilik örnek veriyle gösterilir.</p></div>
+   <div><h3>Takip süresi bitince ne olur?</h3><p class="lead">Bitiş tarihi geçince takip kendiliğinden “Takip Tamamlandı” olur ve işlem Geçmiş İşlemler’e taşınır. İşlem Detayı’ndan “Yeniden Aç” ile yeni bir bitiş tarihi vererek takibi tekrar başlatabilirsiniz.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">DermaTrack hekim paneli kullanım kılavuzu. Risk seviyeleri kural tabanlı ön değerlendirmedir; nihai klinik karar hekime aittir.</div></footer>
+
+<script>
+{
+const S=[
+{id:"giris",nav:"Giriş",title:"Giriş ve hesap",lead:"Panele hekim hesabınızla girersiniz. Hasta hesapları bu ekrandan giriş yapamaz.",
+ shots:[{src:"img/00-login.jpg",cap:"Hekim Girişi",m:[[50,28.2],[50,40],[80,45.4],[50,52.6],[50,59.7],[50,66.7]]}],
+ items:[["E-posta","Kayıt olurken kullandığınız adres. Sağdaki çarpı ile alanı temizlersiniz."],["Şifre","Göz simgesi şifreyi gösterir veya gizler. Klavyede Git tuşu da giriş yapar."],["Şifremi unuttum","E-postanıza tek kullanımlık bir kod gelir. Kodu ve yeni şifrenizi (en az 8 karakter, harf ve rakam) girersiniz. “Güçlü Şifre Oluştur” sizin için şifre üretir."],["Giriş Yap","Bilgiler doğruysa Ana Sayfa açılır. İlk girişte uygulama acil bildirimler için izin ister; izin verin."],["Hekim Hesabı Oluştur","Ad Soyad (en az 3 karakter), e-posta ve şifre (en az 8 karakter) ile yeni hesap açar. Kayıttan sonra size özel davet kodu ve QR oluşturulur."],["Rol Seçimine Dön","Hasta / Hekim seçim ekranına geri döner."]]},
+{id:"ana",nav:"Ana Sayfa",title:"Ana Sayfa: bugün neye bakmalıyım?",lead:"Girişten sonra açılan ekran. İnceleme bekleyen kayıtları öncelik sırasına göre gösterir: önce yüksek risk, sonra diğer bekleyenler.",
+ shots:[{src:"img/01-dashboard-full.jpg",cap:"Ana Sayfa (tam sayfa)",m:[[90,2.3],[19,10.9],[49,10.9],[80,10.9],[45,17.3],[77,22.8],[82,38],[47,57.7],[50,98]]}],
+ items:[["Profil simgesi","Profil sekmesini açar."],["Yüksek risk kutusu","İnceleme bekleyen yüksek riskli vaka sayısı. Dokununca Riskli Vakalar sekmesi “Bekleyen • Yüksek Risk” filtresiyle açılır."],["Bekleyen kutusu","İnceleme bekleyen tüm hastalar. Dokununca Hastalar sekmesi “İnceleme Bekleyen” filtresiyle açılır."],["Hasta kutusu","Toplam hasta sayısı. Dokununca tüm hasta listesi açılır."],["Öncelikli","Yalnızca bekleyen yüksek riskli vaka varsa görünür. En fazla 3 vaka listelenir; fazlası için altta “Tüm yüksek riskli vakalar” butonu çıkar."],["İncele","Hastanın son kontrol kaydını Takip İnceleme ekranında açar. Kartın altındaki satır işlem adı, takip günü ve bildirilen ağrıyı (x/5) gösterir."],["Bekleyenler","Yüksek risk dışındaki bekleyen kayıtlar, risk rozetiyle. 3’ten fazlaysa “Tümü →” linki çıkar."],["Bugünkü kontroller","Bugün kontrolü planlanan hastalar ve saatleri. Satıra dokununca Hasta Detayı açılır. Şu an örnek veriyle gösterilir."],["Sekme çubuğu","Ana Sayfa, Hastalar, Riskli Vakalar ve Profil arasında geçiş yapar."]],
+ tip:"Bekleyen kayıt yoksa “İnceleme bekleyen kayıt yok.” mesajı görünür."},
+{id:"hastalar",nav:"Hastalar",title:"Hastalar: tüm hasta listesi",lead:"Takip ettiğiniz bütün hastalar. Kayıtlı ama henüz kontrol göndermemiş hastalar en üstte, ardından öncelik sırasına göre vakalar yer alır.",
+ shots:[{src:"img/02-patients.jpg",cap:"Hastalar sekmesi",m:[[68,3.7],[50,18],[53,26.3],[16,36.5],[24,42.3],[58,42.3],[88,36.5]]}],
+ items:[["Davet Et","Hasta Davet Et ekranını (QR, kod ve link) açar."],["Hasta ara","Hasta adına veya işlem adına göre arar. Büyük-küçük harf ve Türkçe karakter farkını gözetmez."],["Filtreler","Tümü, Kayıtlı Hastalar, İnceleme Bekleyen, Yüksek Risk ve Değerlendirildi. Çipleri sağa kaydırarak hepsini görürsünüz."],["Hasta kartı","Baş harfler veya fotoğraf, ad ve işlem bilgisi. Daire rengi son riske göre değişir. Adın yanındaki kırmızı nokta bekleyen yüksek risk demektir."],["Kayıtlı Hasta","Davet kodunuzla kayıt olmuş gerçek hesap."],["Henüz kontrol yok","Hasta bağlandı ama henüz kontrol göndermedi. Kontrolü olan hastalarda burada risk ve inceleme rozetleri görünür."],["Ok (›)","Karta dokununca Hasta Detayı açılır."]],
+ tip:"Hiç hastanız yoksa “İlk Hastanı Davet Et” butonu çıkar. Arama sonuç vermezse “Aramayı ve Filtreyi Temizle” ile listeye dönersiniz."},
+{id:"riskli",nav:"Riskli Vakalar",title:"Riskli Vakalar: orta ve yüksek riskli kayıtlar",lead:"Yalnızca son kontrolü orta veya yüksek riskli olan vakalar listelenir. En üstte, açık acil vakalar ayrı bir bölümde görünür.",
+ shots:[{src:"img/03-risk-cases.jpg",cap:"Riskli Vakalar sekmesi",m:[[77,4.6],[12,19.2],[79,18.3],[30,32.6],[76,40.6],[30,49.7],[29,60.7],[78,61.8]]}],
+ items:[["Zil","Bekleyen kayıt varsa kırmızı nokta taşır. Dokununca filtre “İnceleme Bekleyen” olur."],["Acil Vakalar kartı","Hastanın acil belirti bildirdiği veya acil butonuna bastığı vakalar. Karta dokununca Acil Vaka ekranı açılır. Alttaki satırlar bildirimin size ulaşıp ulaşmadığını gösterir."],["Görülmedi / Görüldü","Vakayı bir hekimin “Gördüm” ile onaylayıp onaylamadığını gösterir."],["Filtreler","İnceleme Bekleyen (varsayılan), Tümü, Yüksek Risk, Orta Risk ve Değerlendirildi; her birinde sayı yazar."],["Risk rozeti","Son kontrolün risk seviyesi."],["Bildirilen Semptom","Hastanın bildirdiği şikâyetin özeti. Değerlendirilmiş kayıtlarda “Klinik Durum” yazar."],["İnceleme durumu","İnceleme Bekleniyor veya Değerlendirildi."],["İncele → / Detay →","Bekleyen kayıtta Takip İnceleme ekranını, değerlendirilmiş kayıtta Hasta Detayı’nı açar."]],
+ tip:"Ana Sayfa’daki “Yüksek risk” kutusundan gelirseniz üstte kırmızı bir “Bekleyen • Yüksek Risk” şeridi görünür. “Kaldır” ile normal filtreye dönersiniz."},
+{id:"acil",nav:"Acil Vaka",title:"Acil Vaka: hasta acil durum bildirdiğinde",lead:"Hasta formda acil bir belirti işaretlediğinde veya acil butonuna bastığında açılır. Telefonunuza sesli bildirim gelir; bildirime dokunmak bu ekranı doğrudan açar. Ekran 30 saniyede bir kendini yeniler.",
+ shots:[{src:"img/04-emergency.jpg",cap:"Acil Vaka",m:[[35,14.1],[26,18.1],[26,21.4],[14,32],[33,60.6],[33,78.7],[50,95.4]]}],
+ items:[["Vaka türü","“Acil belirti bildirildi” (formdan) veya “Hasta acil durum bildirdi” (acil butonundan)."],["Önerilen yönlendirme","Örneğin “112 / acil müdahale” veya “Acil değerlendirme”."],["Görülme durumu","“Henüz görülmedi” veya “Görüldü · hekim adı”. Vaka kapatıldıysa “Kapatıldı” da yazar."],["Vaka bilgileri","Hasta, işlem, ilk bildirim ve son bilgi zamanı. Hastanın telefonu kayıtlıysa “Hastayı Ara” butonu da burada çıkar."],["Hasta bildirimleri","Her bildirimin saati, kaynağı ve eşleşen belirtiler."],["Bildirim gönderimi","Push ve yedek e-postanın durumu (iletildi, bekliyor, gönderilemedi). “Gördüm” onayından ayrı tutulur."],["Gördüm","Vakayı gördüğünüzü kaydeder. Ardından buton “Vakayı Kapat” olur. Kapatırken onay istenir; hasta yeniden bildirirse yeni bir vaka açılır."]],
+ tip:"Sayfanın altındaki “Hasta Detayını Gör” hastanın tüm kayıtlarını açar. Bildirimler hastanın kişisel bilgilerini taşımaz; ayrıntılar yalnızca uygulamada görünür.",warn:1},
+{id:"hasta",nav:"Hasta Detayı",title:"Hasta Detayı: hastanın tüm dosyası",lead:"Hasta bilgileri, klinik profil, aktif ve geçmiş işlemler ile gün gün kontrol kayıtları tek ekranda. Aşağı kaydırdıkça bölümler sırayla gelir.",
+ shots:[{src:"img/05a-patient.jpg",cap:"Üst bölüm",m:[[46,14],[40,19.3],[50,24.2],[21,32.2],[85,72.3],[50,95.4]]},{src:"img/05b-patient.jpg",cap:"Aktif işlemler ve takip günleri",m:[[15,44.6],[64,41.3],[50,54.6],[82,70.4],[31,76.3]]},{src:"img/05c-patient.jpg",cap:"Açılmış bir kontrol günü",m:[[33,17.6],[35,23.8],[79,62.8],[40,72.8],[35,76],[53,80.9]]},{src:"img/05d-patient.jpg",cap:"Geçmiş işlemler",m:[[23,57.6],[53,71.9],[11,79.6]]}],
+ items:[["Kimlik kartı","Ad, hasta numarası, yaş veya e-posta."],["Rozetler","Aktif Takip ve Kayıtlı Hasta."],["Son bildirim","Son kontrolün tarihi ve hangi güne ait olduğu. Kontrol yoksa kayıt tarihi yazar."],["Hasta Bilgileri","Ad, doğum tarihi, telefon, e-posta, bağlantı tarihi. Bunları hasta yönetir; siz yalnızca görürsünüz."],["Klinik Profil: Oluştur / Düzenle","Alerji, ilaç ve kontrendikasyon taramasını açar. Profil doluysa burada özet, dikkat noktaları ve değişiklik geçmişi görünür."],["Aktif İşlem Ekle (sabit buton)","Yeni işlem kaydı ve takip planı oluşturur. Ekranın altında her zaman görünür."],["Aktif işlem kartı","İşlem adı, tarih, bölge, uygulayan hekim ve takip bitişi. Dokununca İşlem Detayı açılır."],["Takip durumu","Takip Devam Ediyor, Tamamlandı veya İptal."],["Aktif İşlem Ekle","Sabit butonla aynı işi yapar."],["Tüm günleri aç","Bütün kontrol günlerini tek seferde açar veya kapatır."],["Kontrol günü","Gün, tarih, risk ve inceleme rozeti. Dokununca o günün ayrıntısı açılır."],["Ön değerlendirme","Sistemin önerdiği yönlendirme."],["Bildirilen belirtiler","Kırmızı bayrak taraması ve şikâyetler."],["Fotoğraf: Büyüt","Fotoğrafı tam ekranda açar; yakınlaştırma ve uzaklaştırma yapılabilir."],["Hekim notu (kilit)","Yalnızca hekimlerin gördüğü iç not."],["Hastaya not (göz)","Hastaya iletilen not."],["Kaydın Tamamını Aç / İncele ve Değerlendir","O günün kaydını Takip İnceleme ekranında açar. Bekleyen kayıtta buton “İncele ve Değerlendir” olur."],["Geçmiş İşlemler","Takibi biten işlemler ve DermaTrack öncesi işlemler (“Önceki kayıt”). Önceki kayda dokunarak düzenlersiniz."],["Geçmiş İşlem Ekle","Başka klinikte veya önceden yapılmış bir işlemi kaydeder."],["Gizlilik notu","Hastanın hesabı ve kişisel bilgileri hastaya aittir."]],
+ tip:"Bekleyen kontrol varsa üstte “n kontrol kaydı değerlendirmenizi bekliyor.” uyarısı çıkar. Klinik profil doluysa riskli durumlar (gebelik, anafilaksi, kanama bozukluğu gibi) “Klinik Dikkat Noktaları” kutusunda kırmızı veya sarı olarak listelenir."},
+{id:"inceleme",nav:"Takip İnceleme",title:"Takip İnceleme: tek bir kontrolü okumak",lead:"Hastanın gönderdiği bir kontrolün fotoğrafını, belirtilerini ve sistemin risk ön değerlendirmesini gösterir. Bu ekranda yalnızca okursunuz; yanıtı “Değerlendirme Oluştur” ile verirsiniz.",
+ shots:[{src:"img/07c-review-pending.jpg",cap:"Bekleyen bir kayıt",m:[[70,13.6],[30,21.7],[26,28.1],[29,32.5],[71,32.5],[30,46.7],[83,72.5],[50,92.6]]},{src:"img/07b-review-risk.jpg",cap:"Risk değerlendirmesi",m:[[23,19.7],[71,14.4],[42,34.9],[35,49.9],[30,56.2],[37,78.5],[34,90.3]]}],
+ items:[["İnceleme durumu","İnceleme Bekleniyor veya Değerlendirildi."],["İşlem","Kontrolün ait olduğu işlem."],["Kayıt No","Kaydın kısa numarası; ekip içinde kayıttan bahsederken kullanılır."],["Hasta Özeti","Hastanın tek ekranlık özetini alttan açılan bir pencerede gösterir."],["Hasta Detayı","Hastanın tam dosyasını açar."],["Hasta fotoğrafı","Filtresiz klinik çekim. Birden fazla fotoğraf varsa küçük resimler altta sıralanır. Fotoğraf yoksa nedeni yazar."],["Büyüt","Fotoğrafı tam ekranda yakınlaştırarak inceleyin."],["Değerlendirme Oluştur","Yalnızca bekleyen kayıtlarda görünür. Yanıt formunu açar."],["Risk kartı","Kural tabanlı ön değerlendirmenin sonucu ve önerilen yönlendirme."],["Kaynak","“Sunucuda doğrulandı” sonucun sunucuda yeniden hesaplandığını gösterir. Eski kayıtlarda “Telefonda hesaplandı” yazabilir."],["Önerilen yönlendirme","Hangi kuralların eşleştiği ve kaynağı."],["Hekim onayı bekleyen kural","Henüz klinik olarak onaylanmamış taslak kural. Sonucu buna göre yorumlayın."],["Acil uyarı geçmişi","Form sırasında çıkan acil uyarılar; hasta “yanlışlıkla seçtim” dediyse burada görünür."],["Değerlendirme Durumu","Kaydı kimin değerlendirdiği."],["Hastaya İletilen Not","Değerlendirilmiş kayıtta hastaya gönderdiğiniz not."]]},
+{id:"ozet",nav:"Hasta Özeti",title:"Hasta Özeti: tek bakışta hasta",lead:"Takip İnceleme ekranındaki “Hasta Özeti” butonuyla alttan açılır. Karar vermeden önce bilmeniz gerekenleri bir ekranda toplar.",
+ shots:[{src:"img/08-summary.jpg",cap:"Hasta Özeti penceresi",m:[[90,5.2],[29,12.6],[14,24.7],[45,24.7],[75,24.7],[21,35.6],[20,47.9],[24,63.1],[44,76.3],[36,86.3],[50,96.2]]}],
+ items:[["Kapat (X)","Pencereyi kapatır."],["Açık acil vaka","Hastanın kapanmamış bir acil vakası varsa görünür."],["Takip günü","İşlemden bu yana geçen gün."],["Son risk","Son kontrolün riski."],["Bekleyen","Değerlendirilmemiş kayıt sayısı."],["Dikkat","Klinik profildeki uyarılar, alerji, ilaç ve önceki komplikasyonlar. Profil yoksa bunu söyler."],["İşlem","Bölge, tarih, ürün, doz ve takip bitişi."],["Risk seyri","Her daire bir kontrol, içindeki sayı takip günü. Altta “Risk artıyor / azalıyor / değişmedi” yazar."],["Son bildirim","Son kontrolde bildirilen şikâyet, ağrı ve hasta notu."],["Son değerlendirmeniz","En son yazdığınız iç not ve planlanan kontrol."],["Tam Hasta Detayı","Pencereyi kapatıp Hasta Detayı’nı açar."]]},
+{id:"degerlendirme",nav:"Değerlendirme",title:"Değerlendirme Oluştur: hastaya yanıt vermek",lead:"Bekleyen bir kontrolü yanıtladığınız form. Gönderdiğinizde kayıt “Değerlendirildi” olur, hastaya bildirim gider ve kayıt bekleyen listelerinden çıkar.",
+ shots:[{src:"img/09a-evaluate.jpg",cap:"Formun üst kısmı",m:[[78,13.5],[24,30.2],[36,44.5],[50,59.9],[23,78.9],[22,94.9],[50,94.9],[78,94.9]]},{src:"img/09b-evaluate.jpg",cap:"Formun alt kısmı",m:[[24,44.9],[83,44.6],[50,79],[50,86.1]]}],
+ items:[["Takibi Gör","Kayda geri döner."],["Örnek risk sonucu","Sistemin ön değerlendirmesi, referans amaçlı. Nihai karar sizindir."],["Hekim Değerlendirmesi (isteğe bağlı)","Yalnızca hekimlerin göreceği iç not."],["Değerlendirme Notu","Klinik bulgularınız. En fazla 500 karakter; sayaç altta görünür."],["Takip Kararı (zorunlu)","Bu kontrolden sonra takibin ne olacağı. Altında işlemin takip bitiş tarihi yazar."],["Devam","Takip mevcut bitiş tarihine kadar sürer."],["Tarihi değiştir","Yeni bir bitiş tarihi seçersiniz (+7, +14, +30, +60, +90 gün veya GG.AA.YYYY)."],["Şimdi bitir","Takibi hemen sonlandırır; isteğe bağlı bir neden yazabilirsiniz. Hasta bu işlem için artık kontrol gönderemez."],["Hastaya Not (zorunlu)","Hastanın göreceği sade yönlendirme ve bakım önerisi. En fazla 500 karakter; boş bırakılırsa gönderilmez."],["Hasta görecek","Bu alanın hastaya gösterildiğini hatırlatır."],["Değerlendirmeyi Gönder","Kaydı “Değerlendirildi” yapar, notu hastaya iletir ve takip kararını uygular. Başarılı olunca onay mesajı çıkar."],["İptal","Hiçbir şey kaydetmeden geri döner."]],
+ tip:"Takip kararı uygulanamazsa değerlendirme yine de hastaya iletilir; süreyi daha sonra İşlem Detayı’ndan değiştirebilirsiniz."},
+{id:"islem",nav:"İşlem Detayı",title:"İşlem Detayı: takip süresini yönetmek",lead:"Hasta Detayı’ndaki bir işleme dokunarak açılır. İşlem bilgileri, takip periyodu, o işleme ait kontrol günleri ve hekim iç notları buradadır.",
+ shots:[{src:"img/06a-procedure.jpg",cap:"İşlem bilgileri",m:[[71,14],[20,41.7]]},{src:"img/06b-procedure-followup.jpg",cap:"Takip periyodu",m:[[72,16.1],[14,37.5],[50,45.8],[29,52.2],[71,52.2]]},{src:"img/06e-procedure-change-date.jpg",cap:"Bitiş tarihini değiştirme",m:[[23,45],[42,60.4],[31,71.5],[69,71.5]]},{src:"img/06d-procedure-notes.jpg",cap:"Hekim iç notları",m:[[23,63.9],[50,82.7],[53,93.8]]}],
+ items:[["Takip durumu","İşlemin takip rozeti."],["İşlem Bilgileri","Tür, tarih, bölge, ürün, doz, lot, teknik ve uygulayan hekim."],["Takip Periyodu","Süre, başlangıç ve bitiş tarihi."],["Kalan","Bitişe kalan gün. Son gün “Bugün sona eriyor” yazar."],["Kontrol günleri","Planlı kontrol günleri; tamamlananlar dolu, sıradaki vurgulu görünür."],["Bitiş Tarihini Değiştir","Takibi uzatır veya kısaltır. Takip bittiyse bu buton “Yeniden Aç” olur."],["Şimdi Bitir","Takibi sonlandırır. İsteğe bağlı neden yazılır ve onay istenir; işlem Geçmiş İşlemler’e taşınır."],["Hızlı süreler","+7, +14, +30, +60 veya +90 gün ekler. Bitiş ileride ise ona, geçtiyse bugüne eklenir."],["Yeni bitiş tarihi","GG.AA.YYYY biçiminde elle girin. Daha erken bir tarih seçerseniz sonraki planlı kontroller kaldırılır. En fazla 730 gün."],["Vazgeç","Değişiklik yapmadan paneli kapatır."],["Kaydet","Yeni bitiş tarihini kaydeder."],["Hekim İç Notları","Bu işleme ait, hastaya gösterilmeyen notlar."],["Yeni iç not","Gözlem, plan veya ekip notu; en fazla 2000 karakter."],["Notu Kaydet","Alan boşken pasiftir. Not tarihiyle listeye eklenir."]]},
+{id:"yeni-islem",nav:"Aktif İşlem Ekle",title:"Aktif İşlem Ekle: yeni bir uygulamayı kaydetmek",lead:"Hasta Detayı’ndaki “Aktif İşlem Ekle” ile açılır. Kaydettiğinizde sistem takip süresine göre kontrol planı oluşturur ve işlem hastanın uygulamasında görünür. Yalnızca kayıtlı hastalara işlem eklenebilir.",
+ shots:[{src:"img/13a-new-procedure.jpg",cap:"İşlem türü ve tarih",m:[[14,20],[34,37.1],[16,50],[50,66.4],[28,77.8],[40,89.2],[53,95.4]]},{src:"img/13b-new-procedure.jpg",cap:"Ürün ve doz",m:[[50,24.9],[42,36.3],[89,35.5],[50,47.6],[50,70.4]]},{src:"img/13c-new-procedure.jpg",cap:"Takip periyodu",m:[[59,43.6],[50,70.2],[46,81]]},{src:"img/13d-new-procedure.jpg",cap:"Notlar ve öneriler",m:[[50,24],[50,47.9],[50,71.8],[11,86.5]]}],
+ items:[["Hasta ve uygulayan hekim","Otomatik dolar; işlem sizin adınıza kaydedilir."],["Klinik Profili Doldur","Hastanın klinik profili boşsa çıkan uyarı. İşlemden önce doldurmanız önerilir. Profil doluysa burada seçilen işleme özel dikkat noktaları görünür."],["İşlem türü","Botoks, Dolgu, Mezoterapi veya Diğer. Tür değişince ad, birim, ek alanlar ve varsayılan takip süresi güncellenir."],["İşlem Adı","Zorunlu; türe göre otomatik dolar, değiştirebilirsiniz."],["İşlem Tarihi","Varsayılan bugündür; ileri bir tarih girilemez."],["Uygulama Bölgesi","Zorunlu. Alttaki çiplerden (Alın, Kaş arası, Dudak, Nazolabial…) bir veya birkaçını seçin ya da yazın."],["İşlemi Kaydet","İşlemi ve takip planını oluşturur."],["Ürün / Marka","İsteğe bağlı."],["Doz / Miktar","Sayı girin, örneğin 20 veya 1,5."],["Birim","Botoks için U, dolgu için ml, mezoterapi için ml veya seans."],["Türe özel alanlar","Botoks: sulandırma ve enjeksiyon noktası sayısı. Dolgu: teknik. Mezoterapi: seans."],["Lot / Seri No","Ürün kutusundaki lot numarası; olası bir komplikasyonda izlenebilirlik sağlar."],["Takip süresi seçenekleri","14, 30, 60, 90 veya 180 gün. Varsayılan: Botoks 30, Dolgu 60, Mezoterapi 30 gün."],["Takip süresi (gün)","1 ile 730 gün arasında elle girilebilir."],["Bitiş bilgisi","Takibin hangi tarihte biteceğini gösterir. Geçmiş tarihli bir işlemin süresi dolmuşsa işlem doğrudan Geçmiş İşlemler’e eklenir."],["Kullanılan İlaçlar / Ek Müdahaleler","Örneğin topikal anestezik."],["İşlem Notları","Hastanın da göreceği notlar."],["İşlem Sonrası Öneriler","Her öneriyi ayrı satıra yazın; hasta liste olarak görür."],["Görünürlük uyarısı","Bu formdaki bilgiler hastaya gösterilir. Gizli notlar için İşlem Detayı’ndaki Hekim İç Notları’nı kullanın."]]},
+{id:"klinik-profil",nav:"Klinik Profil",title:"Klinik Profil: işlem öncesi tarama",lead:"Alerji, ilaç, tıbbi durum, gebelik ve önceki estetik işlemleri kaydeder. İşaretlediğiniz bilgilere göre sistem canlı olarak dikkat noktaları çıkarır. Her değişiklik kim tarafından ve ne zaman yapıldığıyla kaydedilir.",
+ shots:[{src:"img/14-clinical-profile.jpg",cap:"Klinik Profil formu",m:[[28,13.2],[11,32.7],[18,56.7],[25,62],[12,74.9],[53,95.4]]}],
+ items:[["Hasta bilgisi","Profilin hangi hastaya bağlanacağı. Hasta bu bilgileri Profilim ekranında görür."],["Dikkat noktaları","İşaretlemelere göre canlı güncellenir. Örneğin gebelik, anafilaksi veya kanama bozukluğu kırmızı; lidokain alerjisi veya kan sulandırıcı kullanımı sarı uyarı üretir."],["Bilinen alerji var mı? (zorunlu)","Evet, Hayır veya Bilinmiyor. Evet derseniz alerjen listesi (lidokain, hyalüronik asit, botulinum toksin, lateks…) ve açıklama alanı açılır."],["Anafilaksi öyküsü","Evet, Hayır veya Bilinmiyor."],["Sonraki bölümler","İlaçlar, Tıbbi Durumlar, Kişisel Durum ve Cilt (gebelik/emzirme, sigara, cilt tipi), Estetik İşlem Öyküsü ve Hekim Değerlendirmesi. “Hayır” dediğiniz sorunun alt alanları kayıtta temizlenir."],["Klinik Profili Oluştur / Değişiklikleri Kaydet","Profili kaydeder. Düzenlemede bir şey değişmeden buton pasif kalır. Eksik alan varsa “Eksik bilgi” uyarısı çıkar."]],
+ tip:"Hekim Değerlendirmesi bölümündeki “Klinik Değerlendirme” ve “Ek Notlar” hastayla paylaşılır."},
+{id:"gecmis",nav:"Geçmiş İşlem",title:"Geçmiş İşlem Ekle: önceki uygulamalar",lead:"DermaTrack’ten önce veya başka bir klinikte yapılmış işlemleri hasta dosyasına ekler. Bu kayıtların takip planı olmaz; hasta İşlem Geçmişim ekranında görür.",
+ shots:[{src:"img/15-history-entry.jpg",cap:"Geçmiş İşlem Ekle",m:[[11,13],[16,32.1],[50,48.5],[13,67.2],[18,84.8],[53,95.4]]}],
+ items:[["Açıklama","Bu kaydın neden takip planı oluşturmadığını hatırlatır."],["İşlem türü","Botoks, Dolgu, Mezoterapi veya Diğer."],["İşlem Adı","Zorunlu, en az 2 karakter."],["Uygulama Bölgesi","İsteğe bağlı; çiplerle seçilebilir. Altında “Ürün / Marka (biliniyorsa)” alanı vardır."],["İşlem Tarihi","Hasta tam günü hatırlamıyorsa “Ay / Yıl” veya “Sadece yıl” seçin. 1950’den önce veya gelecekte olamaz."],["Kaydet","Kaydı ekleyip geri döner. Var olan bir kaydı düzenlerken altta “Kaydı Sil” de çıkar; silme kalıcıdır ve onay ister."]],
+ tip:"Formun alt kısmında uygulayan hekim/kişi, klinik, komplikasyon ve not alanları bulunur."},
+{id:"davet",nav:"Hasta Davet Et",title:"Hasta Davet Et: hastayı panele bağlamak",lead:"Size özel, kalıcı bir davet QR kodu, 6 karakterlik kod ve link. Hasta bunlardan biriyle kaydolduğunda veya onay verdiğinde listenize eklenir.",
+ shots:[{src:"img/11a-invite.jpg",cap:"QR, kod ve link",m:[[50,31.9],[50,50.4],[50,57.1],[53,67.4],[28,76.3]]},{src:"img/11b-invite.jpg",cap:"Kodu yenileme",m:[[31,74.6],[53,93.1]]}],
+ items:[["QR kod","Hasta telefonunun kamerasıyla okutur, uygulama davet ekranında açılır."],["Davet kodu","6 karakter. Hasta kayıt olurken elle de yazabilir. Karışmasın diye I, L, O, 0 ve 1 kullanılmaz."],["Davet linki","Mesajla paylaşılabilen bağlantı."],["Linki Paylaş","Telefonun paylaşım menüsünü açar. Mesaj adınızı, linki ve kodu içerir."],["Nasıl çalışır?","Yeni hasta kayıt ekranında, mevcut hasta “Hekim Ekle” ekranında kodunuzla karşılaşır. Hasta onay verince listenize eklenir."],["Kalıcı davet linki","Link ve QR’a sahip herkes size hasta olarak kaydolabilir."],["Davet Kodunu Yenile","Onay sonrası yeni kod üretir. Eski link ve QR çalışmaz; mevcut hastalarınız etkilenmez."]]},
+{id:"profil",nav:"Profil",title:"Profil: hesap ve ayarlar",lead:"Hesap bilgileriniz, davet kodunuz, klinik telefonunuz, dil seçimi, şifre ve çıkış.",
+ shots:[{src:"img/10a-profile.jpg",cap:"Hesap bilgileri",m:[[90,4],[26,20],[83,41.3],[72,46.7],[26,55.2],[53,78.2],[53,86.7]]},{src:"img/10b-profile.jpg",cap:"Dil, şifre ve çıkış",m:[[13,60.1],[53,68.3],[53,87.3]]}],
+ items:[["Zil","Bekleyen kayıt varsa kırmızı nokta taşır; dokununca Riskli Vakalar açılır."],["Profil fotoğrafı","Kamera simgesine dokunun: hazır avatar seçin, fotoğraf çekin, galeriden seçin veya fotoğrafı kaldırın."],["Davet Kodu","Kişisel davet kodunuz."],["Klinik Telefonu","Hastaların acil ekranındaki “Kliniği Ara” butonunun aradığı numara. Girilmediyse “Eklenmedi” yazar."],["Takip Özeti","Aktif hasta ve inceleme bekleyen kayıt sayısı."],["Klinik Telefonunu Ekle / Düzenle","Klinik Telefonu ekranını açar."],["Hasta Davet Et","Davet ekranını açar."],["Dil","Türkçe, English veya Русский. Seçim anında uygulanır."],["Şifre Değiştir","Mevcut şifre ve yeni şifre (en az 8 karakter, harf ve rakam, eskisinden farklı) ile şifrenizi günceller."],["Çıkış Yap","Onay sonrası oturumu kapatır. Bu cihaz acil bildirim listesinden de çıkarılır."]]},
+{id:"telefon",nav:"Klinik Telefonu",title:"Klinik Telefonu: acil durumda aranacak hat",lead:"Hastanız acil durum ekranında “Kliniği Ara”ya bastığında bu numara aranır. Acil durumda ulaşılabilecek bir hat girin.",
+ shots:[{src:"img/12-clinic-phone.jpg",cap:"Klinik Telefonu",m:[[11,13],[23,31],[65,31],[54,41.9],[54,49]]}],
+ items:[["Bilgi notu","Numaranın nerede kullanıldığını açıklar."],["Ülke kodu","Varsayılan Türkiye +90. Dokununca aranabilir ülke listesi açılır."],["Numara","Ülke kodu hariç; Türkiye için başında 0 olmadan 10 hane."],["Kaydet","Bir değişiklik yapılana kadar pasiftir. Kayıt sonrası “Klinik telefonu kaydedildi.” yazar."],["Numarayı Kaldır","Numarayı onay istemeden siler."]]}
+];
+let html="",toc=[["akis","İş akışı"],["nasil","Nasıl yapılır"]];
+for(const s of S){
+ toc.push([s.id,s.nav]);
+ let n=0;
+ const phones=s.shots.map(sh=>{const pins=sh.m.map(([x,y])=>{n++;return `<span class="pin" style="left:${x}%;top:${y}%">${n}</span>`}).join("");return `<figure class="phone"><div class="frame"><img src="${sh.src}" alt="${sh.cap} ekran görüntüsü">${pins}</div><figcaption>${sh.cap}</figcaption></figure>`}).join("");
+ const items=s.items.map((it,i)=>`<li><span class="n">${i+1}</span><div><strong>${it[0]}</strong><span>${it[1]}</span></div></li>`).join("");
+ html+=`<section class="screen band" id="${s.id}"><div class="wrap"><h2>${s.title}</h2><p class="lead">${s.lead}</p><div class="split"><div><ol class="legend">${items}</ol>${s.tip?`<div class="tip${s.warn?" warn":""}">${s.tip}</div>`:""}</div><div class="phones">${phones}</div></div></div></section>`;
+}
+const flow=`<section class="screen band" id="akis"><div class="wrap"><h2>Bir hastanın takip süreci</h2><p class="lead">Panelde günlük iş sırası genellikle şöyledir. Her adımın ayrıntısı aşağıdaki bölümlerde.</p><ol class="steps">
+<li><b>Davet edin.</b> Profil veya Hastalar sekmesinden QR’ı okutun ya da linki paylaşın. Hasta onaylayınca “Kayıtlı Hasta” olarak listenize düşer.</li>
+<li><b>Klinik profili doldurun.</b> Hasta Detayı → Klinik Profil → Oluştur. Alerji, ilaç ve gebelik bilgileri dikkat noktalarını oluşturur.</li>
+<li><b>İşlemi kaydedin.</b> Aktif İşlem Ekle ile tür, bölge, ürün, doz ve takip süresini girin. Kontrol planı otomatik oluşur.</li>
+<li><b>Kontroller gelir.</b> Hasta takip süresince fotoğraf ve belirti gönderir. Kayıt “İnceleme Bekleniyor” olarak Ana Sayfa’da ve Riskli Vakalar’da görünür.</li>
+<li><b>İnceleyin.</b> Takip İnceleme’de fotoğrafı, belirtileri ve risk ön değerlendirmesini okuyun; gerekirse Hasta Özeti’ne bakın.</li>
+<li><b>Değerlendirin.</b> Hastaya not yazın, takip kararını verin (Devam, Tarihi değiştir, Şimdi bitir) ve gönderin.</li>
+<li><b>Takibi yönetin.</b> İşlem Detayı’ndan süreyi uzatın, kısaltın veya bitirin.</li></ol>
+<div class="tip warn"><b>Acil durum ayrı bir yoldan gelir.</b> Hasta acil bir belirti işaretlerse veya acil butonuna basarsa telefonunuza sesli bildirim düşer ve Riskli Vakalar’ın en üstünde “Acil Vakalar” görünür. Vakayı açın, gerekiyorsa hastayı arayın, “Gördüm” ile onaylayın ve işiniz bitince “Vakayı Kapat”a dokunun.</div></div></section>`;
+const howto=`<section class="screen band" id="nasil"><div class="wrap"><h2>Nasıl yapılır: üç temel iş</h2><p class="lead">En sık yapacağınız üç işin baştan sona adımları. Her adımdaki buton ve alanların ayrıntısı ilgili ekran bölümünde anlatılıyor.</p><div class="recipes">
+<article class="recipe"><header><img src="img/11a-invite.jpg" alt=""><div><h3>Yeni hastayı panele eklemek</h3><p class="where">Ekranlar: <a href="#davet">Hasta Davet Et</a>, <a href="#hastalar">Hastalar</a></p></div></header><ol class="steps">
+<li><b>Hastalar</b> sekmesinde sağ üstteki <b>Davet Et</b>’e dokunun. Profil sekmesindeki <b>Hasta Davet Et</b> butonu da aynı ekranı açar.</li>
+<li>Hasta yanınızdaysa QR kodu kendi telefonunun kamerasıyla okutmasını isteyin. Uzaktaysa <b>Linki Paylaş</b> ile linki mesajla gönderin. Hasta 6 karakterlik kodu kayıt ekranına elle de yazabilir.</li>
+<li>Hasta uygulamayı ilk kez kullanıyorsa kayıt formunu doldurur; kodunuz formda hazır gelir. Hastanın zaten hesabı varsa “Hekim Ekle” ekranında <b>Onayla ve Hekimi Ekle</b>’ye dokunur.</li>
+<li><b>Hastalar</b> sekmesine dönün. Hasta, <b>Kayıtlı Hasta</b> ve <b>Henüz kontrol yok</b> rozetleriyle listenin en üstünde görünür. Hemen görünmezse birkaç saniye sonra sekmeye yeniden girin.</li>
+<li>Hastanın kartına dokunarak Hasta Detayı’nı açın ve klinik profilini doldurmaya geçin.</li></ol>
+<div class="tip">Panelden hastayı elle eklemek mümkün değildir. Hasta kendi hesabını açar ve sizi hekim olarak onaylar; böylece kayıtlarına yalnızca onun izin verdiği hekimler erişir.</div></article>
+<article class="recipe"><header><img src="img/14-clinical-profile.jpg" alt=""><div><h3>Hastaya klinik bilgi eklemek</h3><p class="where">Ekranlar: <a href="#hasta">Hasta Detayı</a>, <a href="#klinik-profil">Klinik Profil</a></p></div></header><ol class="steps">
+<li><b>Hastalar</b> sekmesinde hastanın kartına dokunun; Hasta Detayı açılır.</li>
+<li><b>Klinik Profil</b> başlığının sağındaki <b>Oluştur</b>’a dokunun. Profil daha önce doldurulduysa bu buton <b>Düzenle</b> olarak görünür.</li>
+<li><b>Alerjiler</b>: “Bilinen alerji var mı?” sorusunu mutlaka yanıtlayın. <b>Evet</b> derseniz listeden alerjeni seçin veya Alerji Detayı alanına yazın. Anafilaksi öyküsünü işaretleyin.</li>
+<li><b>İlaçlar</b> ve <b>Tıbbi Durumlar</b>: Evet derseniz listeden seçin. “Diğer”i seçtiyseniz açıklama yazmanız zorunludur.</li>
+<li><b>Kişisel Durum ve Cilt</b>: gebelik/emzirme, sigara ve cilt tipini işaretleyin. Gebelik bilgisi boş kalırsa Hasta Detayı’nda “Klinik tarama eksik” uyarısı görünür.</li>
+<li><b>Estetik İşlem Öyküsü</b>: önceki işlemleri ve yaşanan komplikasyonları işaretleyin.</li>
+<li>İsterseniz <b>Hekim Değerlendirmesi</b> bölümüne not yazın. Bu bölüm hastayla paylaşılır.</li>
+<li>Sayfanın üstündeki dikkat noktaları kutusunu kontrol edin ve alttaki <b>Klinik Profili Oluştur</b>’a dokunun. “Kaydedildi” mesajından sonra Hasta Detayı’na dönülür; uyarılar <b>Klinik Dikkat Noktaları</b> kutusunda listelenir.</li></ol>
+<div class="tip">Tarihi belli önceki işlemleri (başka klinikte yapılmış dolgu gibi) Hasta Detayı’ndaki <b>Geçmiş İşlem Ekle</b> ile ayrıca kaydedin.</div></article>
+<article class="recipe"><header><img src="img/13a-new-procedure.jpg" alt=""><div><h3>Hastaya aktif işlem eklemek</h3><p class="where">Ekranlar: <a href="#hasta">Hasta Detayı</a>, <a href="#yeni-islem">Aktif İşlem Ekle</a></p></div></header><ol class="steps">
+<li>Hasta Detayı’nın altındaki sabit <b>Aktif İşlem Ekle</b> butonuna dokunun.</li>
+<li>Klinik profil boşsa sarı uyarı çıkar; <b>Klinik Profili Doldur →</b> ile önce profili doldurmanız önerilir. Profil doluysa seçtiğiniz işlem türüne özel dikkat noktalarını okuyun.</li>
+<li>İşlem türünü seçin: <b>Botoks</b>, <b>Dolgu</b>, <b>Mezoterapi</b> veya <b>Diğer</b>. İşlem adı otomatik gelir, gerekirse değiştirin.</li>
+<li><b>İşlem Tarihi</b>ni kontrol edin. Varsayılan bugündür; geçmiş bir tarih girebilirsiniz, ileri bir tarih giremezsiniz.</li>
+<li><b>Uygulama Bölgesi</b>ni çiplerden seçin veya yazın. Bu alan zorunludur; birden fazla bölge seçebilirsiniz.</li>
+<li>Ürün / Marka, Doz ve Birim, türe özel alanlar ile <b>Lot / Seri No</b>’yu girin. İsteğe bağlıdır ama olası bir komplikasyonda izlenebilirlik sağlar.</li>
+<li><b>Takip Periyodu</b>: hazır sürelerden birini seçin (14, 30, 60, 90 veya 180 gün) ya da gün sayısını yazın. Altındaki bitiş tarihini kontrol edin.</li>
+<li>Hastanın göreceği <b>İşlem Notları</b> ve <b>İşlem Sonrası Öneriler</b>i yazın.</li>
+<li><b>İşlemi Kaydet</b>’e dokunun. “İşlem kaydedildi” mesajından sonra işlem Aktif İşlemler’de <b>Takip Devam Ediyor</b> rozetiyle görünür; hasta kontrol planını kendi uygulamasında görür.</li></ol>
+<div class="tip">Aynı türden yeni bir işlem ayrı bir kayıt olarak eklenir; önceki işlemler ve takipleri değişmez. Geçmiş tarihli bir işlemin takip süresi çoktan dolmuşsa işlem doğrudan Geçmiş İşlemler’e eklenir.</div></article>
+</div></div></section>`;
+document.getElementById("screens").innerHTML=flow+howto+html;
+toc.push(["renkler","Renkler"],["risk","Risk"],["gorunurluk","Not görünürlüğü"],["sss","SSS"]);
+document.getElementById("toc").innerHTML=toc.map(([i,t])=>`<a href="#${i}">${t}</a>`).join("");
+const R=[["davet","11a-invite","Davet et","QR, kod veya link"],["klinik-profil","14-clinical-profile","Klinik profil","Alerji ve ilaç taraması"],["yeni-islem","13a-new-procedure","İşlemi kaydet","Takip planı oluşur"],["ana","03-risk-cases","Kontrol gelir","Bekleyenler listesi"],["inceleme","07c-review-pending","İncele","Fotoğraf ve belirtiler"],["degerlendirme","09a-evaluate","Değerlendir","Hastaya not ve karar"],["islem","06b-procedure-followup","Takibi yönet","Süreyi uzat veya bitir"],["acil","04-emergency","Acil vaka","Ayrı ve öncelikli yol",1]];
+document.getElementById("route").innerHTML=R.map(([id,img,t,d,a],i)=>`<a class="stop${a?" alarm":""}" href="#${id}"><div class="th"><img src="img/${img}.jpg" alt=""></div><b><i>${a?"!":i+1}</i>${t}</b><small>${d}</small></a>`).join("");
+}
+</script>
+</body>
+</html>

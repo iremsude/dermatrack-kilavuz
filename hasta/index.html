@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DermaTrack Hasta Kılavuzu</title>
+<meta name="claude:search" content="Illustrated user manual for the patient side of a dermatology follow-up mobile app, written in Turkish. Each screen is shown as a phone screenshot with numbered markers and a matching legend explaining every button, badge and field. Covers registration with a doctor invite code or QR, the home screen, follow-up plan, sending a check-in with screening questions, symptoms and photos, the emergency screen with 112 and clinic calling, reading the doctor note, history, profile, correction requests and adding a doctor. Includes step-by-step how-to recipes. Also known as a patient handbook, quick-start guide or hasta kullanım kılavuzu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a calm, plain-language handbook for patients, precise and friendly
+   IDEA   the printed quick-reference manual that ships in a medical device box: real screens with numbered callouts and a legend
+   PICTURE the care route as a row of real screen thumbnails, then every screen as a phone with numbered pins
+   COLOUR the app's own navy #204371 as the leading field, white panels, risk red / amber / green only where they mean risk
+   TYPE   Inter (the app's own face), 800 for titles, 400-600 for text
+   LAYOUT navy title band with the route strip; then per screen: legend column beside a row of phones; phones scroll sideways on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1524);--soft:light-dark(#eef3f9,#132036);--ink:light-dark(#14213a,#e7edf6);--mute:light-dark(#53627a,#a3b1c6);--navy:light-dark(#204371,#7fa6dc);--band:#1b3a63;--line:light-dark(#d8e1ec,#263752);--red:light-dark(#b43f43,#f08a8d);--amber:light-dark(#95630d,#e5b45a);--green:light-dark(#167458,#62c9a3);--card:light-dark(#ffffff,#111d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:16em}
+.hero p{max-width:62ch;margin:0;color:#d5e1f2;font-size:17px}
+.route{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 8px;margin-top:8px}
+.stop{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px}
+.stop .th{aspect-ratio:9/13;border-radius:16px;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stop .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stop b{font-size:14px;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.stop b i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--band);display:grid;place-items:center;font-size:13px;font-weight:800}
+.stop small{color:#b9cbe4;font-size:13px;line-height:1.35}
+.stop.alarm .th{border-color:#f3a2a4}
+.stop.alarm b i{background:#f3a2a4;color:#5a1014}
+.note{font-size:13px;color:#b9cbe4;margin-top:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+.lead{color:var(--mute);max-width:65ch;margin:0 0 6px}
+section.screen{border-top:1px solid var(--line)}
+section.screen:nth-of-type(even){background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:22px}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;align-items:flex-start}
+.phone{flex:0 0 min(280px,78vw);scroll-snap-align:start;margin:0}
+.frame{position:relative;border-radius:30px;padding:9px;background:#0f1a2c;box-shadow:0 10px 30px rgba(15,26,44,.22)}
+.frame img{border-radius:22px;width:100%;height:auto}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e4572e;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+.phone figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+ol.legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.legend li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+ol.legend .n{width:26px;height:26px;border-radius:50%;background:#e4572e;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+ol.legend strong{display:block;font-size:16px;line-height:1.35}
+ol.legend span{color:var(--mute);font-size:15px;line-height:1.5}
+.tip{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+section.screen:nth-of-type(odd) .tip{background:var(--soft);border-color:transparent}
+.tip b{color:var(--navy)}
+.warn{border-left:4px solid var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.b-red{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.b-amb{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.b-grn{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.b-nav{background:color-mix(in srgb,var(--navy) 14%,transparent);color:var(--navy)}
+.b-gry{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding-left:40px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:22px;align-items:start}
+.recipe{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.recipe header{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:6px}
+.recipe header img{width:64px;height:92px;object-fit:cover;object-position:top;border-radius:10px;border:3px solid #0f1a2c}
+.recipe h3{margin:0}
+.recipe .where{font-size:14px;color:var(--mute);margin:4px 0 0}
+.recipe .steps li{font-size:15px}
+.recipe .tip{margin-top:14px;font-size:14px;background:var(--soft);border-color:transparent}
+footer{background:var(--band);color:#d5e1f2;font-size:14px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .phones{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none}}
+@media(prefers-reduced-motion:no-preference){.stop .th{transition:transform .2s}.stop:hover .th{transform:translateY(-4px)}}
+@page{size:A4;margin:12mm 11mm}
+@media print{
+:root{color-scheme:light}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+body{font-size:12.5px}
+nav.toc{display:none}
+.band{padding:18px 6px}
+.hero{padding:28px 18px;border-radius:14px}
+.hero h1{font-size:30px}
+.hero p{font-size:13px}
+.route{flex-wrap:wrap;overflow:visible;gap:10px;padding-top:16px}
+.stop{flex:0 0 84px}
+.stop b{font-size:11px}.stop small{font-size:10px}
+section.screen{break-before:page;background:#fff!important;border:0}
+#akis{break-before:page}
+h2{font-size:24px}
+.lead{font-size:13px}
+.split{grid-template-columns:1fr;gap:14px}
+.split .phones{order:-1}
+.phones{flex-wrap:wrap;overflow:visible;gap:12px;justify-content:flex-start}
+.phone{flex:0 0 168px;break-inside:avoid}
+.frame{padding:5px;border-radius:20px;box-shadow:none}
+.frame img{border-radius:15px}
+.pin{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;border-width:1.5px}
+ol.legend{grid-template-columns:1fr 1fr;gap:8px 18px}
+ol.legend li{break-inside:avoid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+ol.legend .n{width:19px;height:19px;font-size:10px}
+ol.legend strong{font-size:12.5px}ol.legend span{font-size:11.5px;line-height:1.4}
+.tip{font-size:12px;break-inside:avoid;background:#eef3f9!important}
+.recipes{grid-template-columns:1fr 1fr;gap:12px}
+.recipe{break-inside:avoid;padding:14px}
+.recipe .steps li{font-size:12px}
+.steps li{break-inside:avoid}
+table{font-size:12px}tr{break-inside:avoid}
+.stack thead{display:table-header-group}
+.stack tr{display:table-row}.stack td{display:table-cell;border-bottom:1px solid var(--line);padding:6px 8px}.stack td::before{content:none}
+.grid2{grid-template-columns:1fr 1fr}
+footer{border-radius:14px}
+a{text-decoration:none;color:inherit}
+.pin,.stop .th,.frame,ol.legend .n{box-shadow:none!important}
+.phone{flex:0 0 156px}
+}
+.home{display:inline-block;color:#d5e1f2;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px}.home:hover{color:#fff}@media print{.home{display:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <a class="home" href="../">← Tüm kılavuzlar</a>
+  <h1>DermaTrack hasta uygulaması kullanım kılavuzu</h1>
+  <p>Kayıt olmaktan kontrol göndermeye, hekiminizin notunu okumaktan acil durumda yardım çağırmaya kadar uygulamadaki her ekranı, butonu ve rozeti numaralarla anlatır. Aşağıdaki şerit tipik bir takip sürecini sırasıyla gösterir; bir adıma dokunarak o ekranın anlatımına gidin. En sık yapılan işler için adım adım tarifler “Nasıl yapılır” bölümünde.</p>
+  <div class="route" id="route"></div>
+  <p class="note">Ekran görüntüleri test verileriyle hazırlanmış bir hasta hesabından alınmıştır.</p>
+ </div>
+</header>
+<nav class="toc" aria-label="Bölümler"><div class="scroll" id="toc"></div></nav>
+<main id="screens"></main>
+
+<section class="screen band" id="renkler">
+ <div class="wrap">
+  <h2>Renkler ve rozetler ne anlama gelir?</h2>
+  <p class="lead">Uygulamada renk her zaman aynı anlamı taşır: kırmızı yüksek risk, sarı-kahve orta risk, yeşil düşük risk veya tamamlanmış adım.</p>
+  <div class="grid2">
+   <div class="scroll"><table class="stack"><thead><tr><th>Rozet</th><th>Anlamı</th></tr></thead><tbody>
+    <tr><td data-l="Rozet"><span class="badge b-red">Yüksek Risk</span></td><td data-l="Anlamı">Bildirdiğiniz belirtiler acil değerlendirme gerektirebilir. Beklemeden 112’yi arayın veya acil servise gidin.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-amb">Orta Risk</span></td><td data-l="Anlamı">Aynı gün kliniğinizle görüşmeniz veya hekim değerlendirmesi önerilir.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-grn">Düşük Risk</span></td><td data-l="Anlamı">Planlı kontrolünüze ve evde bakıma devam edin.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-gry">İnceleme Bekleniyor</span></td><td data-l="Anlamı">Hekiminiz kaydınızı henüz değerlendirmedi.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-nav">Değerlendirildi</span></td><td data-l="Anlamı">Hekiminiz kaydınızı inceledi; notunu Takip Detayı’nda okuyabilirsiniz.</td></tr>
+   </tbody></table></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Takip ve plan</th><th>Anlamı</th></tr></thead><tbody>
+    <tr><td data-l="Rozet"><span class="badge b-grn">Takip Devam Ediyor</span></td><td data-l="Anlamı">Takip süresi içindesiniz; istediğiniz gün kontrol gönderebilirsiniz.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-nav">Takip Tamamlandı</span></td><td data-l="Anlamı">Takip süresi bitti. Bu işlem için yeni kontrol gönderilemez.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-grn">Tamamlandı</span></td><td data-l="Anlamı">Takvimde geçmiş ve kaydı gönderilmiş adım.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-nav">Fotoğraf Bekleniyor</span></td><td data-l="Anlamı">Bugünkü adım; henüz kontrol göndermediniz.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-gry">Planlandı</span></td><td data-l="Anlamı">İleri tarihli kontrol.</td></tr>
+    <tr><td data-l="Rozet"><span class="badge b-gry">Kayıt Gönderilmedi</span></td><td data-l="Anlamı">Tarihi geçmiş ama kontrol gönderilmemiş adım.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>Düzeltme talebi</th><th>Anlamı</th></tr></thead><tbody>
+   <tr><td data-l="Durum"><span class="badge b-amb">İnceleniyor</span></td><td data-l="Anlamı">Talebiniz hekiminize iletildi, henüz yanıtlanmadı.</td></tr>
+   <tr><td data-l="Durum"><span class="badge b-grn">Düzeltildi</span></td><td data-l="Anlamı">Hekiminiz kaydı düzeltti.</td></tr>
+   <tr><td data-l="Durum"><span class="badge b-gry">Yanıtlandı</span></td><td data-l="Anlamı">Hekiminiz değişiklik gerekmediğini yazdı; yanıtı talebin altında görünür.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="screen band" id="sss">
+ <div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <div class="grid2">
+   <div><h3>Kontrolü yalnızca kontrol günlerinde mi gönderebilirim?</h3><p class="lead">Hayır. Takip devam ettiği sürece istediğiniz gün kontrol gönderebilirsiniz. Kontrol günleri, hekiminizin özellikle fotoğraf beklediği günlerdir.</p></div>
+   <div><h3>Hekimimin notu geldiğini nasıl anlarım?</h3><p class="lead">Ana Sayfa’da “Hekiminizden Not” kartı çıkar ve Takip Geçmişim’de kayıt “Değerlendirildi” rozetini alır. Uygulama şu an hastaya anlık bildirim göndermiyor; zaman zaman uygulamayı açıp kontrol edin.</p></div>
+   <div><h3>Zildeki kırmızı nokta ne demek?</h3><p class="lead">Zil, Takip Geçmişim ekranını açan bir kısayoldur. Kırmızı nokta şu an her zaman görünür; yeni bir bildirim olduğu anlamına gelmez.</p></div>
+   <div><h3>Sağlık bilgilerimi neden değiştiremiyorum?</h3><p class="lead">Alerji, ilaç gibi sağlık bilgilerini hekiminiz girer. Hatalı bir bilgi görürseniz Profilim → <b>Düzeltme Talep Et</b> ile hekiminize yazın.</p></div>
+   <div><h3>Fotoğraf çekemiyorum, ne yapmalıyım?</h3><p class="lead">Fotoğraf adımında “Şimdi fotoğraf çekemiyorum” kutusunu işaretleyin; kaydınız fotoğrafsız gönderilir. Fotoğrafı sonraki kontrolünüzde ekleyebilirsiniz.</p></div>
+   <div><h3>Bir hekimi listemden çıkarabilir miyim?</h3><p class="lead">Uygulamada şu an hekim çıkarma seçeneği yok. Gerekirse kliniğinizle iletişime geçin. Yalnızca tanıdığınız ve tedavinizi yürüten hekimleri ekleyin.</p></div>
+   <div><h3>Takip süresi bitince ne olur?</h3><p class="lead">İşlem “Takip Tamamlandı” olur ve Profilim’deki İşlem Geçmişim’e taşınır. Bu işlem için yeni kontrol gönderilemez; yeni bir belirtiniz varsa hekiminizi arayın, acil durumda 112’yi arayın.</p></div>
+   <div><h3>Birden fazla işlemim varsa?</h3><p class="lead">Ana Sayfa, Takip ve Takip Geçmişim ekranlarının üstünde işlem seçici çıkar. Hangi işlemi görmek istediğinizi oradan seçersiniz; aktif işlemler yeşil noktayla işaretlidir.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">DermaTrack hasta uygulaması kullanım kılavuzu. Uygulamadaki risk sonucu kural tabanlı bir ön değerlendirmedir; tanı yerine geçmez. Şiddetli veya hızla kötüleşen belirtilerde beklemeden 112’yi arayın.</div></footer>
+
+<script>
+{
+const S=[
+{id:"giris",nav:"Giriş",title:"Giriş: uygulamayı açmak",lead:"Uygulamayı ilk açtığınızda rol seçimi ekranı gelir. Hasta olarak devam edip e-posta ve şifrenizle giriş yaparsınız. Henüz hesabınız yoksa hekiminizin davet koduyla kayıt olursunuz.",
+ shots:[{src:"img/00a-role.jpg",cap:"Rol seçimi",m:[[6,42],[68,37.3],[6,84.1]]},{src:"img/00b-patient-login.jpg",cap:"Hasta girişi",m:[[6,28.2],[87.7,40],[63,45.4],[7,52.6],[7,59.7],[25,66.8]]}],
+ items:[["Hasta Olarak Devam Et","Hasta giriş ekranını açar. Hekim kartı hekimler içindir."],["Demo Girişi","Uygulamanın tanıtım sürümünde olduğunuzu gösteren etiket."],["Dil seçimi","Türkçe, English veya Русский. Seçim anında uygulanır; daha sonra Profilim’den de değiştirebilirsiniz."],["E-posta","Kayıt olurken kullandığınız adres. Sağdaki çarpı alanı temizler."],["Şifre ve göz simgesi","Göz simgesi şifreyi gösterir veya gizler."],["Şifremi unuttum","E-postanıza bir doğrulama kodu gelir. Kodu ve yeni şifrenizi girersiniz. Kod gelmezse spam klasörüne bakın; 60 saniye sonra kodu tekrar isteyebilirsiniz."],["Giriş Yap","Bilgiler doğruysa Ana Sayfa açılır. Hekim hesabıyla bu ekrandan girilemez."],["Davet Koduyla Kayıt Ol","Hasta Kaydı ekranını açar."],["Rol Seçimine Dön","Hasta / Hekim seçim ekranına geri döner."]],
+ tip:"Kayıttan sonra e-posta doğrulaması istenirse gelen bağlantıya tıklamadan giriş yapamazsınız. “E-posta adresiniz henüz doğrulanmamış” uyarısı bunu anlatır."},
+{id:"kayit",nav:"Kayıt",title:"Hasta Kaydı: davet koduyla hesap açmak",lead:"Hesap yalnızca bir hekimin davet koduyla açılabilir. Kayıt olduğunuzda sizi davet eden hekim otomatik olarak hekiminiz olur. Hekiminizin QR kodunu telefon kamerasıyla okuttuysanız bu ekran kod dolu olarak açılır.",
+ shots:[{src:"img/00c-register.jpg",cap:"Davet kodu ve kişisel bilgiler",m:[[6,41.7],[87.4,41.7],[6,63.7],[87.4,75.6],[5,90.3]]},{src:"img/00d-register.jpg",cap:"Hesap bilgileri ve onay",m:[[6,19.2],[6,31],[57,37.4],[6,48.6],[8.2,55.7],[7,71.3],[24,78.4]]}],
+ items:[["Davet Kodu","Hekiminizden aldığınız 6 karakterlik kod. Büyük-küçük harf fark etmez. Kod tamamlanınca kontrol edilir; geçerliyse yeşil bir kartta “Davet eden hekim” ve hekimin adı görünür."],["QR simgesi","Kamerayı açar; hekiminizin QR kodunu çerçeveye hizalayın, kod alana kendiliğinden yazılır. İlk kullanımda kamera izni istenir."],["Ad ve Soyad","Her biri en az 2 karakter."],["Doğum Tarihi","GG.AA.YYYY olarak yazın veya takvim simgesinden gün, ay, yıl seçin."],["Telefon","Ülke kodunu seçin (varsayılan +90), numarayı başında 0 olmadan yazın."],["E-posta","Giriş için kullanacağınız adres."],["Şifre","En az 8 karakter, en az bir harf ve bir rakam. Altında şifre gücü gösterilir."],["Güçlü Şifre Oluştur","Sizin için güçlü bir şifre üretir ve iki alana da yazar. Şifreyi bir yere not edin."],["Şifre (Tekrar)","İlk şifreyle aynı olmalı."],["Aydınlatma onayı","Kişisel ve sağlık verilerinizin takip için işlenmesine onay. İşaretlemeden kayıt olunamaz."],["Kayıt Ol","Hesabınızı açar. E-posta doğrulaması gerekiyorsa size bir bağlantı gönderilir; gerekmiyorsa doğrudan Ana Sayfa açılır."],["Zaten hesabım var","Giriş ekranına döner."]],
+ tip:"“Bu davet kodu geçersiz” uyarısı çıkarsa kodu hekiminizden tekrar isteyin; hekim kodunu yenilemiş olabilir."},
+{id:"ana",nav:"Ana Sayfa",title:"Ana Sayfa: bugün ne yapmalıyım?",lead:"Girişten sonra açılan ekran. Takip ettiğiniz işlemi, bugünkü kontrolünüzü ve hekiminizden gelen son notu bir arada gösterir.",
+ shots:[{src:"img/01a-home.jpg",cap:"Ana Sayfa üst kısım",m:[[77,4],[90,4],[38,27.8],[7,38.3],[7,46.7],[7,55.6],[6,67.3],[52,67.3],[30,96]]},{src:"img/01b-home.jpg",cap:"Ana Sayfa alt kısım",m:[[50,35.8],[15.6,46.7],[62.8,46.7],[55,63.5],[8,69.1],[15.3,85.8],[60,85.8]]}],
+ items:[["Zil","Takip Geçmişim ekranını açar. Kırmızı nokta şu an her zaman görünür."],["Profil fotoğrafı","Profilim sekmesini açar."],["Takip rozeti","“AKTİF TAKİP” takip süresinin devam ettiğini gösterir; bittiyse “TAKİP TAMAMLANDI” yazar."],["Takip bitişi","Takibin biteceği tarih ve kalan gün. Bugün kontrol gönderdiyseniz “Bugünkü kontrolünüz hekiminize iletildi.” yazar."],["Son yüklenen görsel","Son gönderdiğiniz kontrol fotoğrafı ve hangi güne ait olduğu."],["Kontrol Kaydı Başlat","Kontrol formunu açar. Bugün kontrol gönderdiyseniz buton “Kontrol Kaydını Gör” (hekim değerlendirdiyse “Değerlendirmeyi Gör”) olur. Takip bittiyse “Takip Geçmişini Gör” yazar."],["Takip Edilen İşlem","İşlem adı, uygulama bölgesi, tarih ve uygulayan hekim."],["Takip durumu","Takip Devam Ediyor, Tamamlandı veya İptal."],["Sekme çubuğu","Ana Sayfa, Takip ve Profil arasında geçiş yapar."],["İşlem Detayları","İşlem Bilgileri ekranını açar: ürün, doz, takip bilgileri ve işlem sonrası öneriler."],["Takip Planım","Kontrol tarihlerinizi gösteren Takip sekmesini açar."],["Değerlendirmeler","Hekim notlarının bulunduğu Takip Geçmişim ekranını açar."],["Kaçıncı gündesiniz","İşlemden bu yana geçen gün."],["İyileşme Takvimi","İşlem günü ve kontrol günleri. Tikli olanlar geçti, koyu nokta bugün bulunduğunuz adım."],["Hekiminizden Not","Hekiminiz bir kontrolünüzü değerlendirdiyse görünür."],["Görüntüle","Son değerlendirilen kontrolün detayını ve hekim notunu açar."]],
+ tip:"Hekiminiz henüz bir işlem kaydetmediyse Ana Sayfa’da “Henüz işlem kaydınız yok” yazar. Hekim ekli değilse buradaki <b>Hekim Ekle</b> butonuyla hekiminizi ekleyin."},
+{id:"takip",nav:"Takip",title:"Takip: kontrol planınız",lead:"Hekiminizin belirlediği kontrol günlerini, sıradaki kontrolü ve her adımın durumunu gösterir. Alttaki sekme çubuğunda “Takip” ile açılır.",
+ shots:[{src:"img/02a-plan.jpg",cap:"Sıradaki kontrol",m:[[9.7,4],[90.3,4],[64,12.2],[6,19.9],[49,20.6],[18.5,40.2],[6,59.1],[7,77.4],[7,86]]},{src:"img/02b-plan.jpg",cap:"Takip takvimi",m:[[58,54.9],[77,55.2],[60,62.1],[47,86.8]]},{src:"img/02c-plan.jpg",cap:"Bugün ve ileri kontroller",m:[[9,11.8],[63,16.7],[23,26.9],[65,35.8],[14.4,67.8],[17,82.6],[17,87.1]]}],
+ items:[["Geri","Ana Sayfa’ya döner."],["Takip Geçmişim","Gönderdiğiniz tüm kontrolleri listeleyen ekranı açar."],["İlerleme","Takip adımlarının yüzde kaçının tamamlandığı."],["Kayıtlı işlem","İşlem adı ve tarihi."],["Takip durumu","İşlemin takip rozeti."],["Hekim ve bölge","Uygulayan hekim ve uygulama bölgesi."],["Yaklaşan kontrol","Bulunduğunuz kontrol adımı ve tarihi."],["Hazırlık durumu","“Fotoğraf Bekleniyor” henüz kontrol göndermediğinizi gösterir; gönderince “Fotoğraf yüklendi” olur."],["Takibi Başlat","Kontrol formunu açar. Bugün gönderdiyseniz buton kaydı görüntülemenizi sağlar."],["Takip Takvimi","Toplam adım sayısı."],["Bugünkü gün","İşlemden bu yana geçen gün."],["Tamamlandı","Geçmiş ve kaydı gönderilmiş adım. Yeşil tik ile işaretlidir."],["Kaydı Gör","O adımda gönderdiğiniz kontrolün detayını açar."],["BUGÜN","Bulunduğunuz adım koyu daireyle gösterilir."],["Fotoğraf Bekleniyor","Bu adım için henüz kontrol göndermediniz."],["Kontrol Kaydı Başlat","Bugünkü adım için kontrol formunu açar."],["Planlandı","İleri tarihli kontrol; altında hekiminizin açıklaması yazar."],["Klinik Hatırlatma","Beklenmedik bir belirti, şiddetli ağrı veya renk değişiminde hekiminizi aramanızı hatırlatır."],["Acil Durum Hattı","Telefonunuzda 112’yi arar."],["İyileşme Rehberi","İşlem Bilgileri ekranını ve işlem sonrası önerileri açar."]],
+ tip:"Kontrol günleri hekiminiz tarafından belirlenir. Kontrolü yalnızca bu günlerde değil, takip süresi boyunca istediğiniz gün gönderebilirsiniz."},
+{id:"kontrol",nav:"Kontrol: Tarama",title:"Kontrol Kaydı 1: Tarama",lead:"Kontrol üç adımdan oluşur: Tarama, Belirtiler ve Fotoğraf. İlk adımda önce acil bir belirtiniz olup olmadığı sorulur, ardından genel durumunuz.",
+ shots:[{src:"img/11a-screening.jpg",cap:"Kontrol bilgisi",m:[[14.6,14.5],[63,13.5],[4,23.7],[6,32.7],[5,58.3],[56,65.8],[7,90.8]]},{src:"img/11b-screening.jpg",cap:"Acil belirti kartları",m:[[14.1,21.3]]},{src:"img/11d-screening.jpg",cap:"Genel durum soruları",m:[[4,13.3],[38,25.4],[7,95.5]]}],
+ items:[["Kontrol günü","Hangi kontrol adımında olduğunuz ve işlem adı."],["Aktif Takip","Takibin sürdüğünü gösterir. Takip bittiyse bu ekran “Bu işlemin takibi tamamlandı” mesajını gösterir ve kontrol alınmaz."],["Adım göstergesi","Tarama, Belirtiler, Fotoğraf. Tamamlanan adım yeşil tikle işaretlenir."],["Kayıtlı İşlem Bilginiz","Hekiminizin kaydettiği işlem, tarih, bölge ve hekim."],["Bilgi hatalı mı?","İşlem bilgisi yanlışsa Düzeltme Talebi ekranını açar."],["Önce güvenliğiniz","Aşağıdaki acil belirtilerden biri şu an varsa üzerine dokunun."],["Devam Et","Sorular yanıtlanana kadar kilitlidir. Altındaki not neyin eksik olduğunu söyler."],["Acil belirti kartları","Görmede değişiklik; nefes, yutma veya boğaz; konuşma, yüz, kol-bacak veya denge; bayılma; tüm vücutta güçsüzlük; işlem bölgesinde renk veya doku değişikliği. Birine dokunduğunuz anda Acil Durum ekranı açılır."],["Genel Durumunuz","Ateş, halsizlik ve şikâyetlerin günlük işleri etkileyip etkilemediği. Hepsini yanıtlayın."],["Seçili yanıt","Seçtiğiniz seçenek koyu daire ve mavi zeminle gösterilir. Bazı yanıt birleşimleri (örneğin ateş ve halsizlik) Acil Durum ekranını açabilir."],["Devam Et","Tüm sorular yanıtlanınca açılır ve Belirtiler adımına geçer."]],
+ tip:"Acil kartların hiçbiri sizde yoksa kartların altındaki <b>Bunların hiçbiri yok</b> butonuna dokunun. Genel durum soruları ancak bundan sonra görünür.",warn:0},
+{id:"belirtiler",nav:"Kontrol: Belirtiler",title:"Kontrol Kaydı 2: Belirtiler",lead:"Bugün hangi şikâyetlerinizin olduğunu seçersiniz. Seçtiğiniz her şikâyet için kısa bir soru bölümü açılır.",
+ shots:[{src:"img/12a-symptoms.jpg",cap:"Şikâyet listesi",m:[[4,13.5],[11.5,32.7],[15.9,51.2],[7,89.3],[7,96]]},{src:"img/12b-symptoms.jpg",cap:"Ek notlar",m:[[15.9,46.2],[6,62],[27,80.5]]},{src:"img/13-section.jpg",cap:"Şikâyete özel sorular",m:[[10.8,22.7],[4,31.5],[15.9,37]]}],
+ items:[["Adım göstergesi","Tarama tamamlandı, şimdi Belirtiler adımındasınız."],["Son kaydınızda","Önceki kontrolde bildirdiğiniz şikâyetler. Bugün hâlâ varsa yeniden seçin."],["Şikâyet seçimi","Ağrı, şişlik, kızarıklık, morluk, uyuşma, sertlik, yara veya akıntı, kaşıntı ve (botoksta) göz kapağında düşme. Birden fazla seçebilirsiniz."],["Devam Et","En az bir seçim yapılana kadar kilitlidir."],["Acil belirtim var","Formun herhangi bir yerinde Acil Durum ekranını açar."],["Hiçbir şikâyetim yok","Diğer seçimleri temizler. Bu durumda soru bölümleri atlanır."],["Ek Notlar","İsteğe bağlı, en fazla 500 karakter. Hekiminize iletmek istediğiniz başka bir ayrıntı."],["Önceki adıma dön","Tarama adımına geri döner; yanıtlarınız kaybolmaz."],["Bölüm başlığı","Şikâyetin adı ve kaçıncı bölümde olduğunuz (örneğin Bölüm 1 / 2)."],["Soru","Yalnızca durumunuza uyan sorular gösterilir. Daha önce bildirdiğiniz bir şikâyet için “Son kaydınıza göre nasıl?” diye sorulur."],["Seçenek","Tek seçimli sorularda daire, çok seçimlide kutu kullanılır. Ağrı şiddeti 1 (çok hafif) ile 5 (dayanılmaz) arasında seçilir."]],
+ tip:"Bir bölümdeki tüm sorular yanıtlanınca “Devam Et” açılır ve sıradaki bölüme, son bölümden sonra Fotoğraf adımına geçilir. Fotoğraf gerekmiyorsa kontrol bu noktada doğrudan gönderilir."},
+{id:"fotograf",nav:"Kontrol: Fotoğraf",title:"Kontrol Kaydı 3: Fotoğraf",lead:"Hekiminizin değerlendirebilmesi için işlem bölgesinin doğal ışıkta net bir fotoğrafını eklersiniz. Bu adım her kontrolde çıkmaz; kontrol günlerinde ve bazı şikâyetlerde istenir.",
+ shots:[{src:"img/14a-photo.jpg",cap:"Fotoğraf ekleme",m:[[68,20.9],[50,42.3],[5,64.8],[53,64.8],[8,70.4],[12,77.1],[7,84.6]]},{src:"img/14b-photo.jpg",cap:"İpuçları ve onay",m:[[12.3,17.4],[11.5,52.4],[12.3,65.9],[14,74.8],[7,96]]}],
+ items:[["Açıklama","Fotoğrafın neden istendiği."],["Fotoğraf alanı","Eklediğiniz fotoğraflar burada görünür. Dokununca büyütülür; çöp kutusu simgesi fotoğrafı siler."],["Fotoğraf Çek","Kamerayı açar. İlk fotoğraftan sonra “Bir Tane Daha Çek” olur."],["Galeriden Seç","Telefonunuzdaki bir fotoğrafı seçer. Fotoğraf 4:3 oranında kırpılır."],["En fazla 4 fotoğraf","Farklı açılardan en çok 4 fotoğraf eklenebilir."],["Şimdi fotoğraf çekemiyorum","İşaretlerseniz kaydınız fotoğrafsız gönderilir."],["Değerlendirmeye Geç","En az bir fotoğraf ve onay kutusu ya da fotoğrafsız gönder kutusu işaretlenince açılır. Kontrolünüzü gönderir."],["Fotoğraf Çekerken","Aydınlık ve gölgesiz ortam, bölgenin tam görünmesi, filtre ve makyaj kullanmamak."],["Gizlilik","Fotoğraflarınızı yalnızca siz ve yetkilendirdiğiniz hekimler görebilir."],["Onay kutusu","Fotoğrafınızın klinik takip için işlenmesine onay. Fotoğraf gönderiyorsanız zorunludur."],["Aydınlatma Metni ve Veri İzni","Aydınlatma metnini gösterir (demo sürümde henüz eklenmedi)."],["Acil belirtim var","Acil Durum ekranını açar."]],
+ tip:"“Değerlendirmeye Geç”ten sonra Ana Sayfa’ya dönülür ve “Değerlendirmeniz gönderildi” mesajı çıkar. Sonucu ve risk ön değerlendirmesini Takip Geçmişim’de görürsünüz. Fotoğraf yüklenemezse sonuç ekranı açılır ve <b>Fotoğrafı Tekrar Gönder</b> butonu çıkar; belirtileriniz yine de kaydedilmiştir."},
+{id:"acil",nav:"Acil Durum",title:"Acil Durum: hemen yardım alın",lead:"Acil bir belirti kartına dokunduğunuzda, bir yanıtınız acil durum kuralına uyduğunda veya “Acil belirtim var”a bastığınızda açılır. Form doldurmanız veya fotoğraf yüklemeniz gerekmez.",
+ shots:[{src:"img/15a-emergency.jpg",cap:"Acil Durum üst kısım",m:[[50,15.9],[7,40.6],[7,47.7],[22,52.1],[11.5,57.1],[12.3,69.2]]},{src:"img/15b-emergency.jpg",cap:"Hekimi bilgilendirme",m:[[11.5,68.7],[12,80.6],[7,91.9],[60,97.3]]}],
+ items:[["Acil Uyarı","Belirtilerinizin acil değerlendirme gerektirebileceğini söyler."],["112’yi Ara","Telefonunuzda 112’yi hemen arar. İnternet bağlantısı gerekmez."],["Hekimimin Kliniğini Ara","İşleminizi takip eden hekimin klinik telefonunu arar."],["Aranacak numara","Hekimin adı ve klinik numarası. Hekim numara eklemediyse bunu yazar; o durumda 112’yi arayın."],["Bilgi notu","Hekiminizin yanıtını beklemeden yardım alın."],["Hangi belirti? (isteğe bağlı)","“Acil belirtim var” ile geldiyseniz, yardım çağırdıktan sonra hangi belirtiniz olduğunu işaretleyebilirsiniz."],["Hekiminizi bilgilendirin","İsterseniz durumu hekiminize bildirebilirsiniz. Bu bildirim 112’yi aramanın yerine geçmez."],["Hekimime bildir","Hekiminize acil uyarı gönderir. Hekime uyarı giden tek yol budur. Gönderim başarısız olursa “Tekrar dene” çıkar."],["Kaydı Gönder ve Ana Sayfaya Dön","O ana kadarki yanıtlarınızla kontrolü fotoğrafsız gönderir ve Ana Sayfa’ya döner."],["Yanlışlıkla seçtim, forma dön","Yanlışlıkla açtıysanız forma geri döner; son seçiminiz geri alınır."]],
+ tip:"Belirtileriniz şiddetliyse hiçbir şey doldurmadan önce <b>112’yi Ara</b>’ya dokunun. Kontrol kaydı göndermek tek başına hekiminize acil uyarı iletmez; hekiminizin hemen haberdar olmasını istiyorsanız <b>Hekimime bildir</b>’e dokunun.",warn:1},
+{id:"gecmis",nav:"Takip Geçmişim",title:"Takip Geçmişim: gönderdiğiniz kontroller",lead:"Seçili işlem için gönderdiğiniz bütün kontroller, en yenisi üstte. Zil simgesi, Ana Sayfa’daki “Değerlendirmeler” kartı veya Takip ekranındaki saat simgesiyle açılır.",
+ shots:[{src:"img/06-history.jpg",cap:"Takip Geçmişim",m:[[16.5,22],[65,37.8],[21.6,54.8],[68,57.3],[72,60.6],[5,65],[92,65]]}],
+ items:[["İşlem kartı","Kontrollerin ait olduğu işlem ve takip durumu."],["Geçmiş Kontroller","Toplam kayıt sayısı."],["Küçük resim","Kontrolde gönderdiğiniz fotoğraf ve günü. Fotoğrafsız kayıtlarda yer tutucu görünür."],["Risk rozeti","Sistemin kural tabanlı ön değerlendirmesi."],["İnceleme durumu","Değerlendirildi veya İnceleme Bekleniyor."],["Hekim onayı","Hekiminiz değerlendirdiyse “… onayladı”, henüz değerlendirmediyse “Ön değerlendirme tamamlandı” yazar."],["Değerlendirmeyi Gör","Kontrolün detayını ve hekim notunu açar. Değerlendirilmemiş kayıtta “Detayları Gör” yazar."]]},
+{id:"detay",nav:"Takip Detayı",title:"Takip Detayı: hekiminizin notu",lead:"Tek bir kontrolün ayrıntısı. Hekiminizin değerlendirmesi en üstte, ardından fotoğraflarınız, bildirdiğiniz belirtiler ve risk ön değerlendirmesi gelir.",
+ shots:[{src:"img/07a-history-detail.jpg",cap:"Hekim değerlendirmesi ve fotoğraf",m:[[58,13.9],[10.8,19.1],[55,29.7],[19.4,38.9],[50,68.1],[64,79.9],[12.4,90.4]]},{src:"img/07b-history-detail.jpg",cap:"Belirtiler ve risk",m:[[93,25],[45,60.2],[94,59.7],[48,65],[14.4,78.9],[10,93.1]]}],
+ items:[["Kontrol günü","Kontrolün adı ve “Tamamlandı” rozeti."],["İşlem ve zaman","Hangi işleme ait olduğu, gönderildiği tarih ve saat."],["Değerlendirildi","Hekiminiz kaydı inceledi. İncelemediyse “Klinik Değerlendirme Sürecinde” yazar."],["Hekim notu","Hekiminizin adı ve size yazdığı not. Hekim bir sonraki kontrol tarihi belirlediyse altında görünür."],["Yüklediğiniz Fotoğraf","Bu kontrolde gönderdiğiniz fotoğraflar ve çekim tarihi."],["Büyüt","Fotoğrafı tam ekranda açar; yakınlaştırıp uzaklaştırabilirsiniz."],["Bildirdiğiniz Belirtiler","Acil belirti taraması ve şikâyet sorularına verdiğiniz yanıtlar."],["Yanıtlar","Her soru ve sizin yanıtınız."],["Önerilen yönlendirme","Yanıtlarınıza göre sistemin önerdiği adım."],["Sunucuda doğrulandı","Sonucun sunucuda güncel kurallarla yeniden hesaplandığını gösterir."],["Risk ve öneri","Risk seviyesi ve ne yapmanız gerektiği."],["Uyarı","Bu sonuç tanı değildir, hekim muayenesinin yerini alamaz."],["Takip Geçmişine Dön","Listeye geri döner."]]},
+{id:"islem",nav:"İşlem Bilgileri",title:"İşlem Bilgileri: uygulamanın ayrıntıları",lead:"Ana Sayfa’daki “İşlem Detayları”, Takip’teki “İyileşme Rehberi” veya Profilim’deki işlem kartıyla açılır. Hekiminizin kaydettiği bilgiler ve işlem sonrası öneriler buradadır.",
+ shots:[{src:"img/05a-procedure.jpg",cap:"İşlem detayları",m:[[90.3,4],[67,14],[56,32.2],[5,48.7],[5,64.6],[5,80.6],[7,95.5]]},{src:"img/05b-procedure.jpg",cap:"Takip bilgileri ve öneriler",m:[[5,36.3],[5,41.6],[12,53.6],[5,69.2],[13.9,75.4],[12,84.8]]}],
+ items:[["Profil fotoğrafı","Profilim’i açar."],["Gün rozeti","İşlemden bu yana geçen gün."],["Takip durumu","Takibin sürüp sürmediği."],["İşlem Detayları","İşlem türü, uygulama bölgesi ve tarihi."],["Ürün bilgileri","Lot / seri no, sulandırma, enjeksiyon noktası, doz gibi hekimin girdiği ek bilgiler."],["Uygulayan Hekim","İşlemi yapan hekim."],["Takip Planını Gör","Takip sekmesini açar."],["Son Kontrol","En son kontrol gönderdiğiniz tarih."],["Sonraki Kontrol","Takvimdeki bir sonraki kontrol tarihi."],["Takip Geçmişini Gör","Takip Geçmişim ekranını açar."],["İşlem Sonrası Öneriler","Hekiminizin bakım önerileri. Henüz eklenmediyse bunu yazar."],["Uyarı","Asimetri, aşırı morarma, renk değişimi veya beklenmedik şişlikte hekiminizi arayın."],["Hekim talimatı","Hekiminizin size verdiği kişisel talimatlar her zaman önceliklidir."]]},
+{id:"profil",nav:"Profilim",title:"Profilim: bilgileriniz ve ayarlar",lead:"Kişisel ve sağlık bilgileriniz, takipleriniz, hekimleriniz, dil, şifre ve çıkış. Alttaki sekme çubuğunda “Profil” ile açılır.",
+ shots:[{src:"img/03a-profile.jpg",cap:"Kişisel bilgiler",m:[[9.7,4],[25.5,19.9],[64,20.7],[5,41.2],[12,63.5],[60,71.8]]},{src:"img/03b-profile.jpg",cap:"Sağlık bilgileri",m:[[5,62.5],[5,76.2],[8,83]]},{src:"img/03c-profile.jpg",cap:"Takipler ve işlem geçmişi",m:[[14.6,20.4],[5,30],[56,30],[61,36.3],[50,54.5]]},{src:"img/03d-profile.jpg",cap:"Hekimler ve ayarlar",m:[[15,44.3],[8,54.8],[21,61.9],[8,78.7],[8,87.3]]}],
+ items:[["Geri","Ana Sayfa’ya döner."],["Profil fotoğrafı","Kamera simgesine dokunun: hazır avatar seçin, fotoğraf çekin, galeriden seçin veya fotoğrafı kaldırın."],["Hasta Hesabı","Hesap türünüz."],["Kişisel Bilgilerim","Ad, doğum tarihi, telefon ve e-posta. Bunları yalnızca siz düzenleyebilirsiniz."],["Bilgilerimi Düzenle","Kişisel Bilgilerim ekranını açar."],["Sağlık Bilgilerim","Hekiminizin girdiği alerji, ilaç, kronik hastalık, gebelik, sigara, cilt tipi gibi bilgiler. Boş olanlar “Belirtilmedi” yazar."],["Hekim notları","Klinik Değerlendirme ve Ek Notlar, hekiminizin sizinle paylaştığı açıklamalardır."],["Son güncelleme","Sağlık bilgilerinin en son ne zaman ve hangi hekim tarafından güncellendiği."],["Düzeltme Talep Et","Sağlık bilgilerinde hata görürseniz hekiminize talep gönderir. Taleplerinizin durumu bu bölümün altında listelenir."],["Aktif Takiplerim","Takibi süren işlemler. Karta dokununca İşlem Bilgileri açılır; altında bekleyen kontrol yazar."],["Kontrol Gönder","Bu işlem için kontrol formunu açar."],["Takip Planı","Bu işlemin Takip sekmesini açar."],["İşlem Geçmişim","Takibi biten işlemler ve hekiminizin eklediği önceki işlemler."],["Boş durum","Henüz geçmiş işlem yoksa bu mesaj görünür."],["Hekimlerim","Kayıtlarınızı görebilen hekimler. Yalnızca sizin eklediğiniz hekimler erişebilir."],["Hekim Ekle","Hekim Ekle ekranını açar."],["Dil","Türkçe, English veya Русский. Seçim anında uygulanır."],["Şifre Değiştir","Şifre Değiştir ekranını açar."],["Çıkış Yap","Oturumu kapatır. Telefonda önce onay istenir."]]},
+{id:"kisisel",nav:"Kişisel Bilgilerim",title:"Kişisel Bilgilerim: bilgilerinizi düzenlemek",lead:"Profilim’deki “Bilgilerimi Düzenle” ile açılır. Ad, soyad, doğum tarihi, telefon ve e-posta adresinizi değiştirirsiniz.",
+ shots:[{src:"img/04-personal-info.jpg",cap:"Kişisel Bilgilerim",m:[[10.8,12.9],[5,37.7],[16.5,60.4],[16.5,71.7],[12,79.7],[46,88.8]]}],
+ items:[["Bilgi notu","Sağlık bilgileri hekiminiz tarafından yönetilir; burada değiştirilemez."],["Ad ve Soyad","Her biri 2 ile 60 karakter arası."],["Doğum Tarihi","GG.AA.YYYY biçiminde yazın."],["Telefon","Ülke koduyla birlikte, örneğin +905xxxxxxxxx."],["Kaydet","Bir değişiklik yapana kadar pasiftir. Kaydedince “Kişisel bilgileriniz güncellendi.” yazar."],["E-posta Adresi","Yeni adresi yazıp “E-postayı Değiştir”e dokunun. Değişiklik, yeni adrese gelen bağlantıyı onaylayınca geçerli olur."]]},
+{id:"duzeltme",nav:"Düzeltme Talebi",title:"Düzeltme Talebi: hatalı sağlık bilgisi",lead:"Profilim’deki “Düzeltme Talep Et” veya kontrol formundaki “Bilgi hatalı mı?” ile açılır. Talebiniz sizi takip eden hekimlere iletilir.",
+ shots:[{src:"img/08-correction.jpg",cap:"Düzeltme Talebi",m:[[11.5,13],[5,30.5],[5,45.6],[7,95.5]]}],
+ items:[["Bilgi notu","Sağlık kaydınızı yalnızca hekiminiz değiştirebilir."],["Hangi bilgi hatalı?","Alerji, ilaçlar, hastalıklar, tıbbi geçmiş, önceki komplikasyonlar, klinik değerlendirme, ek notlar, işlem bilgisi veya diğer. Çipleri sağa kaydırarak hepsini görürsünüz."],["Açıklama","Neyin yanlış olduğunu yazın; en az 10, en fazla 2000 karakter."],["Talebi Gönder","Talebi hekiminize iletir. Hekim ekli değilse bu buton pasiftir."]],
+ tip:"Talebin durumu (İnceleniyor, Düzeltildi, Yanıtlandı) ve hekiminizin yanıtı Profilim’deki “Düzeltme Taleplerim” bölümünde görünür."},
+{id:"hekim-ekle",nav:"Hekim Ekle",title:"Hekim Ekle: yeni bir hekimi bağlamak",lead:"Birden fazla hekim tarafından takip edilebilirsiniz. Yeni hekiminizin QR kodunu okutun veya davet kodunu girin.",
+ shots:[{src:"img/09-join.jpg",cap:"Hekim Ekle",m:[[60,11.8],[5,30],[87.4,30],[11.5,43.1],[7,95.5]]}],
+ items:[["Açıklama","Hekiminizin paylaştığı QR kodu veya davet kodunu kullanın."],["Davet Kodu","6 karakterlik kod. Kod geçerliyse hekimin adı yeşil kartta görünür ve bir onay kutusu çıkar."],["QR simgesi","Kamerayı açıp hekiminizin QR kodunu okutur."],["Güvenlik notu","Eklediğiniz her hekim kayıtlarınıza erişebilir. Yalnızca tanıdığınız hekimleri ekleyin."],["Onayla ve Hekimi Ekle","Geçerli bir kod girip hekimin kayıtlarınızı görmesine onay verdiğinizde açılır. Ekledikten sonra “Hekimlerimi Gör” ile Profilim’e dönersiniz."]]},
+{id:"sifre",nav:"Şifre Değiştir",title:"Şifre Değiştir",lead:"Profilim’deki “Şifre Değiştir” ile açılır.",
+ shots:[{src:"img/10-change-password.jpg",cap:"Şifre Değiştir",m:[[6,18.5],[83.3,18.5],[6,29.9],[61,36.3],[6,46.9],[6,55]]}],
+ items:[["Mevcut Şifre","Şu anki şifreniz."],["Göz simgesi","Şifreyi gösterir veya gizler; her alanda ayrı çalışır."],["Yeni Şifre","En az 8 karakter, en az bir harf ve bir rakam. Mevcut şifrenizden farklı olmalı."],["Güçlü Şifre Oluştur","Sizin için güçlü bir şifre üretir."],["Yeni Şifre (Tekrar)","Yeni şifreyle aynı olmalı."],["Şifreyi Güncelle","Şifrenizi değiştirir. Bir sonraki girişinizde yeni şifrenizi kullanın."]]}
+];
+let html="",toc=[["akis","Takip süreci"],["nasil","Nasıl yapılır"]];
+for(const s of S){
+ toc.push([s.id,s.nav]);
+ let n=0;
+ const phones=s.shots.map(sh=>{const pins=sh.m.map(([x,y])=>{n++;return `<span class="pin" style="left:${x}%;top:${y}%">${n}</span>`}).join("");return `<figure class="phone"><div class="frame"><img src="${sh.src}" alt="${sh.cap} ekran görüntüsü">${pins}</div><figcaption>${sh.cap}</figcaption></figure>`}).join("");
+ const items=s.items.map((it,i)=>`<li><span class="n">${i+1}</span><div><strong>${it[0]}</strong><span>${it[1]}</span></div></li>`).join("");
+ html+=`<section class="screen band" id="${s.id}"><div class="wrap"><h2>${s.title}</h2><p class="lead">${s.lead}</p><div class="split"><div><ol class="legend">${items}</ol>${s.tip?`<div class="tip${s.warn?" warn":""}">${s.tip}</div>`:""}</div><div class="phones">${phones}</div></div></div></section>`;
+}
+const flow=`<section class="screen band" id="akis"><div class="wrap"><h2>Takip süreciniz nasıl işler?</h2><p class="lead">Bir işlemden sonra uygulamayı genellikle şu sırayla kullanırsınız. Her adımın ayrıntısı aşağıdaki bölümlerde.</p><ol class="steps">
+<li><b>Kayıt olun.</b> Hekiminizin verdiği davet koduyla veya QR koduyla hesabınızı açın. Hekiminiz otomatik olarak eklenir.</li>
+<li><b>Hekiminiz işleminizi kaydeder.</b> Kaydettiği anda Ana Sayfa’da işleminiz, Takip sekmesinde kontrol günleriniz görünür.</li>
+<li><b>Kontrol gönderin.</b> Kontrol günlerinde, ya da bir şikâyetiniz olduğunda, “Kontrol Kaydı Başlat” ile kısa formu doldurun ve gerekirse fotoğraf ekleyin.</li>
+<li><b>Ön değerlendirmeyi okuyun.</b> Gönderdiğiniz kayıt Takip Geçmişim’e düşer; yanıtlarınıza göre bir risk ön değerlendirmesi ve öneri görürsünüz.</li>
+<li><b>Hekiminizin notunu okuyun.</b> Hekiminiz kaydı değerlendirince Ana Sayfa’da “Hekiminizden Not” kartı çıkar.</li>
+<li><b>Takip biter.</b> Takip süresi dolunca işlem İşlem Geçmişim’e taşınır ve yeni kontrol alınmaz.</li></ol>
+<div class="tip warn"><b>Acil bir durumda formu beklemeyin.</b> Görmede değişiklik, nefes darlığı, konuşma bozukluğu, bayılma veya işlem bölgesinde ani beyazlaşma ya da morarma gibi bir belirtiniz varsa 112’yi arayın. Uygulamada “Acil belirtim var” butonu 112’yi ve kliniğinizi tek dokunuşla aramanızı sağlar.</div></div></section>`;
+const howto=`<section class="screen band" id="nasil"><div class="wrap"><h2>Nasıl yapılır: en sık yapılan işler</h2><p class="lead">Baştan sona adımlar. Her adımdaki buton ve alanların ayrıntısı ilgili ekran bölümünde anlatılıyor.</p><div class="recipes">
+<article class="recipe"><header><img src="img/00c-register.jpg" alt=""><div><h3>Davet koduyla kayıt olmak</h3><p class="where">Ekranlar: <a href="#giris">Giriş</a>, <a href="#kayit">Hasta Kaydı</a></p></div></header><ol class="steps">
+<li>Hekiminiz size bir QR kod veya 6 karakterlik davet kodu verir. QR’ı telefonunuzun kamerasıyla okutursanız uygulama kayıt ekranında, kod dolu olarak açılır.</li>
+<li>Kodla devam ediyorsanız uygulamayı açın, <b>Hasta Olarak Devam Et</b> → <b>Davet Koduyla Kayıt Ol</b>’a dokunun ve kodu <b>Davet Kodu</b> alanına yazın.</li>
+<li>Yeşil kartta hekiminizin adını gördüğünüzden emin olun.</li>
+<li>Ad, soyad, doğum tarihi ve telefonunuzu girin.</li>
+<li>E-posta adresinizi ve şifrenizi yazın (en az 8 karakter, harf ve rakam). İsterseniz <b>Güçlü Şifre Oluştur</b>’u kullanın ve şifreyi not edin.</li>
+<li>Aydınlatma onay kutusunu işaretleyip <b>Kayıt Ol</b>’a dokunun.</li>
+<li>E-posta doğrulaması istenirse gelen bağlantıya tıklayın, ardından <b>Giriş Yap</b> ile girin.</li></ol>
+<div class="tip">Kod geçersiz görünürse hekiminizden yeni kodu isteyin. Zaten bir hesabınız varsa yeni hekimi <a href="#hekim-ekle">Hekim Ekle</a> ekranından eklersiniz.</div></article>
+<article class="recipe"><header><img src="img/11a-screening.jpg" alt=""><div><h3>Kontrol kaydı göndermek</h3><p class="where">Ekranlar: <a href="#ana">Ana Sayfa</a>, <a href="#kontrol">Tarama</a>, <a href="#belirtiler">Belirtiler</a>, <a href="#fotograf">Fotoğraf</a></p></div></header><ol class="steps">
+<li>Ana Sayfa’da <b>Kontrol Kaydı Başlat</b>’a dokunun. Takip sekmesindeki <b>Takibi Başlat</b> da aynı formu açar.</li>
+<li>Kayıtlı işlem bilginizi kontrol edin. Yanlışsa <b>Bilgi hatalı mı?</b> ile bildirin.</li>
+<li><b>Önce güvenliğiniz</b>: kırmızı kartlardaki belirtilerden biri varsa karta dokunun, Acil Durum ekranı açılır. Yoksa <b>Bunların hiçbiri yok</b>’a dokunun.</li>
+<li>Genel durum sorularını yanıtlayıp <b>Devam Et</b>’e dokunun.</li>
+<li>Bugünkü şikâyetlerinizi seçin. Şikâyetiniz yoksa <b>Hiçbir şikâyetim yok</b>’u seçin. İsterseniz <b>Ek Notlar</b>’a yazın ve <b>Devam Et</b>’e dokunun.</li>
+<li>Her şikâyet için açılan kısa soruları yanıtlayın.</li>
+<li>Fotoğraf adımı çıkarsa işlem bölgesini doğal ışıkta çekin veya galeriden seçin (en fazla 4), onay kutusunu işaretleyin. Çekemiyorsanız <b>Şimdi fotoğraf çekemiyorum</b>’u işaretleyin.</li>
+<li><b>Değerlendirmeye Geç</b>’e dokunun. Ana Sayfa’ya dönülür ve “Değerlendirmeniz gönderildi” mesajı çıkar.</li></ol>
+<div class="tip">Gönderemezseniz yanıtlarınız kaybolmaz; internet bağlantınızı kontrol edip tekrar deneyin. Belirtileriniz şiddetliyse beklemeden 112’yi arayın.</div></article>
+<article class="recipe"><header><img src="img/15a-emergency.jpg" alt=""><div><h3>Acil bir belirtiniz olduğunda</h3><p class="where">Ekran: <a href="#acil">Acil Durum</a></p></div></header><ol class="steps">
+<li>Kontrol formunda ilgili kırmızı karta dokunun ya da herhangi bir adımda <b>Acil belirtim var</b>’a basın.</li>
+<li>Acil Durum ekranında hemen <b>112’yi Ara</b>’ya dokunun. Kliniğinize ulaşmak için <b>Hekimimin Kliniğini Ara</b>’yı kullanın.</li>
+<li>Yardım çağırdıktan sonra isterseniz <b>Hangi belirti?</b> bölümünden belirtinizi işaretleyin.</li>
+<li>Hekiminizin de haberdar olmasını istiyorsanız <b>Hekimime bildir</b>’e dokunun. “Bildiriminiz kaydedildi” mesajını bekleyin.</li>
+<li>Son olarak <b>Kaydı Gönder ve Ana Sayfaya Dön</b>’e dokunun; fotoğraf gerekmez.</li></ol>
+<div class="tip warn">Yanlışlıkla açtıysanız <b>Yanlışlıkla seçtim, forma dön</b> ile forma geri dönün. Bu seçenek hekiminize bildirim gitmeden önce görünür.</div></article>
+<article class="recipe"><header><img src="img/07a-history-detail.jpg" alt=""><div><h3>Hekiminizin notunu okumak</h3><p class="where">Ekranlar: <a href="#ana">Ana Sayfa</a>, <a href="#gecmis">Takip Geçmişim</a>, <a href="#detay">Takip Detayı</a></p></div></header><ol class="steps">
+<li>Ana Sayfa’da <b>Hekiminizden Not</b> kartını görürseniz <b>Görüntüle</b>’ye dokunun.</li>
+<li>Ya da Ana Sayfa’daki <b>Değerlendirmeler</b> kartıyla Takip Geçmişim’i açın; <b>Değerlendirildi</b> rozetli kontrolde <b>Değerlendirmeyi Gör</b>’e dokunun.</li>
+<li>Takip Detayı’nın en üstündeki <b>Hekim Değerlendirmesi</b> kartında hekiminizin notunu ve varsa sonraki kontrol tarihini okuyun.</li>
+<li>Aşağı kaydırarak fotoğraflarınızı, bildirdiğiniz belirtileri ve risk ön değerlendirmesini görün.</li></ol>
+<div class="tip">Kart “Klinik Değerlendirme Sürecinde” diyorsa hekiminiz kaydı henüz incelemedi.</div></article>
+<article class="recipe"><header><img src="img/09-join.jpg" alt=""><div><h3>Yeni bir hekim eklemek</h3><p class="where">Ekranlar: <a href="#profil">Profilim</a>, <a href="#hekim-ekle">Hekim Ekle</a></p></div></header><ol class="steps">
+<li>Profil sekmesinde <b>Hekimlerim</b> bölümüne inin ve <b>Hekim Ekle</b>’ye dokunun.</li>
+<li>QR simgesine dokunup hekiminizin QR kodunu okutun veya 6 karakterlik kodu yazın.</li>
+<li>Yeşil kartta hekimin adını kontrol edin ve kayıtlarınızı görmesine onay kutusunu işaretleyin.</li>
+<li><b>Onayla ve Hekimi Ekle</b>’ye dokunun. “Hekim eklendi” mesajından sonra <b>Hekimlerimi Gör</b> ile listeye dönün.</li></ol></article>
+<article class="recipe"><header><img src="img/08-correction.jpg" alt=""><div><h3>Sağlık bilgimdeki bir hatayı bildirmek</h3><p class="where">Ekranlar: <a href="#profil">Profilim</a>, <a href="#duzeltme">Düzeltme Talebi</a></p></div></header><ol class="steps">
+<li>Profil sekmesinde <b>Sağlık Bilgilerim</b> bölümünü okuyun.</li>
+<li>Hatalı bir bilgi görürseniz bölümün altındaki <b>Düzeltme Talep Et</b>’e dokunun.</li>
+<li><b>Hangi bilgi hatalı?</b> çiplerinden ilgili alanı seçin.</li>
+<li><b>Açıklama</b>’ya neyin yanlış olduğunu yazın (en az 10 karakter).</li>
+<li><b>Talebi Gönder</b>’e dokunun, ardından <b>Profilime Dön</b>.</li>
+<li>Durumu Profilim’deki <b>Düzeltme Taleplerim</b> bölümünden takip edin.</li></ol></article>
+</div></div></section>`;
+document.getElementById("screens").innerHTML=flow+howto+html;
+toc.push(["renkler","Renkler"],["sss","SSS"]);
+document.getElementById("toc").innerHTML=toc.map(([i,t])=>`<a href="#${i}">${t}</a>`).join("");
+const R=[["kayit","00c-register","Kayıt ol","Davet kodu veya QR"],["ana","01a-home","Ana Sayfa","İşleminiz ve bugünkü kontrol"],["takip","02a-plan","Takip planı","Kontrol günleriniz"],["kontrol","11a-screening","Kontrol gönder","Tarama ve belirtiler"],["fotograf","14a-photo","Fotoğraf ekle","Doğal ışıkta, en fazla 4"],["gecmis","06-history","Sonucu görün","Takip Geçmişim"],["detay","07a-history-detail","Hekim notu","Değerlendirme"],["acil","15a-emergency","Acil durum","112 ve kliniği ara",1]];
+document.getElementById("route").innerHTML=R.map(([id,img,t,d,a],i)=>`<a class="stop${a?" alarm":""}" href="#${id}"><div class="th"><img src="img/${img}.jpg" alt=""></div><b><i>${a?"!":i+1}</i>${t}</b><small>${d}</small></a>`).join("");
+}
+</script>
+</body>
+</html>

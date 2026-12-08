@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DermaTrack Kullanım Kılavuzları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1524);--soft:light-dark(#eef3f9,#132036);--ink:light-dark(#14213a,#e7edf6);--mute:light-dark(#53627a,#a3b1c6);--navy:light-dark(#204371,#7fa6dc);--band:#1b3a63;--line:light-dark(#d8e1ec,#263752);--card:light-dark(#ffffff,#111d31)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin-inline:auto}
+.hero{background:var(--band);color:#fff}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:#b9cbe4;margin:0 0 12px}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;max-width:14em;text-wrap:balance}
+.hero p{max-width:60ch;margin:0;color:#d5e1f2;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:-48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;box-shadow:0 12px 32px rgba(15,26,44,.12)}
+.shot{border-radius:20px;padding:6px;background:#0f1a2c}
+.shot img{display:block;width:100%;border-radius:15px}
+.card h2{font-size:26px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.01em}
+.card p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.card ul{margin:0 0 18px;padding-left:18px;color:var(--mute);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none}
+.primary{background:var(--navy);color:var(--bg)}
+.ghost{background:var(--soft);color:var(--navy)}
+.btn:focus-visible{outline:3px solid #e4572e;outline-offset:2px}
+.note{margin-top:36px;padding:16px 18px;border-radius:14px;background:var(--soft);color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:520px){.card{grid-template-columns:1fr}.shot{max-width:180px}}
+</style>
+</head>
+<body>
+<header class="hero band" style="padding-bottom:96px">
+ <div class="wrap">
+  <p class="eyebrow">DERMATRACK</p>
+  <h1>Kullanım kılavuzları</h1>
+  <p>Kozmetik işlemler sonrası iyileşme takibi için DermaTrack uygulamasının resimli kılavuzları. Her ekran numaralı işaretlerle, her buton tek tek anlatılır; sık yapılan işler için adım adım tarifler vardır.</p>
+ </div>
+</header>
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="cards">
+   <article class="card">
+    <div class="shot"><img src="hekim/img/07c-review-pending.jpg" alt="Hekim paneli: Takip İnceleme ekranı"></div>
+    <div>
+     <h2>Hekim paneli</h2>
+     <p>Hekimler ve klinik ekipleri için.</p>
+     <ul><li>Hasta davet etme, klinik profil ve işlem kaydı</li><li>Kontrolleri inceleme ve değerlendirme</li><li>Acil vakalar ve takip süresini yönetme</li></ul>
+     <div class="actions"><a class="btn primary" href="hekim/">Kılavuzu aç →</a><a class="btn ghost" href="pdf/DermaTrack-Hekim-Kilavuzu.pdf" download>PDF indir</a></div>
+    </div>
+   </article>
+   <article class="card">
+    <div class="shot"><img src="hasta/img/01a-home.jpg" alt="Hasta uygulaması: Ana Sayfa"></div>
+    <div>
+     <h2>Hasta uygulaması</h2>
+     <p>İşlem sonrası takibi yapılan hastalar için.</p>
+     <ul><li>Davet koduyla kayıt ve hekim ekleme</li><li>Kontrol, belirti ve fotoğraf gönderme</li><li>Acil durum, hekim notu ve takip geçmişi</li></ul>
+     <div class="actions"><a class="btn primary" href="hasta/">Kılavuzu aç →</a><a class="btn ghost" href="pdf/DermaTrack-Hasta-Kilavuzu.pdf" download>PDF indir</a></div>
+    </div>
+   </article>
+  </div>
+  <p class="note">Ekran görüntüleri test verileriyle hazırlanmış hesaplardan alınmıştır. Uygulamadaki risk sonucu kural tabanlı bir ön değerlendirmedir; tanı yerine geçmez. Acil durumda 112’yi arayın.</p>
+ </div>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap">DermaTrack kullanım kılavuzları</div></footer>
+</body>
+</html>
