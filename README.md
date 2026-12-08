@@ -6,7 +6,10 @@
 
 **Kozmetik işlemler sonrası iyileşme takibi için resimli, adım adım kılavuzlar**
 
-[![Kılavuzları aç](https://img.shields.io/badge/🌐_Kılavuzları_Aç-204371?style=for-the-badge)](https://iremsude.github.io/dermatrack-kilavuz/)
+<a href="https://iremsude.github.io/dermatrack-kilavuz/"><img src="assets/kilavuz-buton.svg" width="440" alt="Kılavuz sitesini ziyaret et"></a>
+
+**Kılavuzları PDF olarak indir:**
+
 [![Hekim PDF](https://img.shields.io/badge/📄_Hekim_PDF-1b3a63?style=for-the-badge)](https://iremsude.github.io/dermatrack-kilavuz/pdf/DermaTrack-Hekim-Kilavuzu.pdf)
 [![Hasta PDF](https://img.shields.io/badge/📄_Hasta_PDF-1b3a63?style=for-the-badge)](https://iremsude.github.io/dermatrack-kilavuz/pdf/DermaTrack-Hasta-Kilavuzu.pdf)
 
